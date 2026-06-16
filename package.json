@@ -1,0 +1,16 @@
+{
+  "name": "smarthire",
+  "version": "1.0.0",
+  "description": "AI-Driven Recruitment & Job Matching System",
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "ai": "cd ai-service && python app.py",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "seed": "cd server && node seed.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

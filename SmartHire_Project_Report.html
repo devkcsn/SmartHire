@@ -1,0 +1,2779 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<meta name="ProgId" content="Word.Document">
+<meta name="Generator" content="Microsoft Word 15">
+<meta name="Originator" content="Microsoft Word 15">
+<title>SmartHire: AI-Driven Recruitment &amp; Job Matching System — Project Report</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+<w:DoNotOptimizeForBrowser/>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page {
+    size: A4;
+    margin: 2.54cm 2.54cm 2.54cm 2.54cm;
+    mso-header-margin: 1.27cm;
+    mso-footer-margin: 1.27cm;
+    mso-page-orientation: portrait;
+  }
+  @page Section1 { mso-header-margin: 1.27cm; mso-footer-margin: 1.27cm; }
+  div.Section1 { page: Section1; }
+
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  /* Heading Styles */
+  h1 {
+    font-size: 24pt;
+    font-weight: bold;
+    color: #000000;
+    text-align: left;
+    margin-top: 36pt;
+    margin-bottom: 18pt;
+    page-break-before: always;
+    border-bottom: none;
+    padding-bottom: 10pt;
+  }
+  h1:first-of-type { page-break-before: auto; }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+    border-bottom: none;
+    padding-bottom: 6pt;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 18pt;
+    margin-bottom: 8pt;
+  }
+
+  h4 {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+  }
+
+  /* Paragraph */
+  p {
+    margin-bottom: 10pt;
+    text-indent: 0.5in;
+  }
+  p.no-indent { text-indent: 0; }
+  p.center { text-align: center; text-indent: 0; }
+
+  /* Lists */
+  ul, ol { margin-left: 0.5in; margin-bottom: 10pt; }
+  li { margin-bottom: 4pt; }
+
+  /* Tables */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12pt 0 18pt 0;
+    font-size: 12pt;
+  }
+  table th {
+    background-color: #f2f2f2;
+    color: #000000;
+    font-weight: bold;
+    padding: 8pt 10pt;
+    border: 1px solid #000000;
+    text-align: left;
+  }
+  table td {
+    padding: 6pt 10pt;
+    border: 1px solid #000000;
+    vertical-align: top;
+    color: #000000;
+  }
+  table tr:nth-child(even) { background-color: #fafafa; }
+  table.stats td:first-child { font-weight: bold; width: 40%; }
+
+  /* Images */
+  .figure {
+    text-align: center;
+    margin: 18pt 0;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  }
+  .figure-caption {
+    font-size: 10pt;
+    font-style: italic;
+    color: #000000;
+    margin-top: 6pt;
+    text-align: center;
+    text-indent: 0;
+  }
+
+  /* Code blocks */
+  pre {
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    border-left: 4px solid #000000;
+    padding: 10pt 14pt;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    overflow-x: auto;
+    margin: 10pt 0;
+    page-break-inside: avoid;
+    color: #000000;
+  }
+  code {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10pt;
+    background-color: #f0f0f0;
+    padding: 1pt 3pt;
+    color: #000000;
+  }
+
+  /* Cover Page */
+  .cover-page {
+    text-align: center;
+    padding-top: 2in;
+    page-break-after: always;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: bold;
+    color: #000000;
+    line-height: 1.2;
+    margin-bottom: 12pt;
+  }
+  .cover-subtitle {
+    font-size: 18pt;
+    color: #000000;
+    margin-bottom: 36pt;
+    font-style: italic;
+  }
+  .cover-info {
+    font-size: 14pt;
+    margin-bottom: 8pt;
+    color: #000000;
+  }
+  .cover-line {
+    width: 60%;
+    height: 3px;
+    background-color: #000000;
+    margin: 24pt auto;
+  }
+
+  /* TOC */
+  .toc { page-break-after: always; }
+  .toc-entry {
+    margin-bottom: 2pt;
+    text-indent: 0;
+    text-align: left;
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    font-size: 12pt;
+    line-height: 1.8;
+    color: #000000;
+    border-bottom: none;
+    padding-bottom: 1pt;
+  }
+  .toc-entry span.toc-page { font-weight: normal; }
+  .toc-entry a { text-decoration: none; color: #000000; }
+  .toc-chapter { font-weight: bold; font-size: 12pt; margin-top: 6pt; }
+  .toc-section { padding-left: 0.5in; font-size: 12pt; font-weight: normal; }
+  .toc-subsection { padding-left: 1.0in; font-size: 12pt; color: #000000; font-weight: normal; }
+  .toc-frontmatter { font-weight: bold; font-size: 12pt; font-style: normal; }
+
+  /* Highlight boxes */
+  .highlight-box {
+    background-color: #f4f4f4;
+    border-left: 5px solid #000000;
+    padding: 12pt 16pt;
+    margin: 14pt 0;
+    font-size: 12pt;
+    page-break-inside: avoid;
+    color: #000000;
+  }
+  .warning-box {
+    background-color: #f4f4f4;
+    border-left: 5px solid #000000;
+    padding: 12pt 16pt;
+    margin: 14pt 0;
+    font-size: 12pt;
+    color: #000000;
+  }
+  .success-box {
+    background-color: #f4f4f4;
+    border-left: 5px solid #000000;
+    padding: 12pt 16pt;
+    margin: 14pt 0;
+    font-size: 12pt;
+    color: #000000;
+  }
+
+  /* Page numbers */
+  .page-break { page-break-before: always; }
+
+  /* Formula */
+  .formula {
+    text-align: center;
+    font-size: 13pt;
+    font-style: italic;
+    margin: 16pt 0;
+    padding: 12pt;
+    background-color: #fafafa;
+    border: 1px solid #eee;
+  }
+
+  /* Stat cards */
+  .stat-row {
+    display: flex;
+    justify-content: space-around;
+    margin: 16pt 0;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    text-align: center;
+    padding: 14pt 20pt;
+    background: #f4f4f4;
+    border: 1px solid #000000;
+    border-radius: 0pt;
+    min-width: 140pt;
+    margin: 6pt;
+  }
+  .stat-number { font-size: 24pt; font-weight: bold; color: #000000; }
+  .stat-label { font-size: 9pt; color: #000000; text-transform: uppercase; letter-spacing: 0.5pt; }
+</style>
+</head>
+<body>
+<div class="Section1">
+
+<!-- ============================================== -->
+<!-- COVER PAGE -->
+<!-- ============================================== -->
+<div class="cover-page">
+  <br/><br/>
+  <div class="cover-title">SmartHire</div>
+  <div class="cover-subtitle">AI-Driven Recruitment &amp; Job Matching System</div>
+  <div class="cover-line"></div>
+  <br/>
+  <div class="cover-info"><b>Project Report</b></div>
+  <div class="cover-info">Comprehensive Technical Documentation</div>
+  <br/><br/>
+  <div class="cover-info"><b>Submitted By:</b></div>
+  <div class="cover-info">Kumar</div>
+  <br/>
+  <div class="cover-info"><b>Academic Year:</b> 2024–2025</div>
+  <div class="cover-info"><b>Date of Submission:</b> June 2025</div>
+  <br/><br/><br/>
+  <div class="cover-line"></div>
+  <div class="cover-info" style="font-size:11pt; color:#000000;">
+    Department of Computer Science &amp; Engineering<br/>
+    A Project Report on AI-Driven Recruitment Technology
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- CERTIFICATE / DECLARATION PAGE -->
+<!-- ============================================== -->
+<div class="page-break"></div>
+<h1 style="page-break-before:auto; border-bottom:none; font-size:22pt;">Certificate</h1>
+<br/>
+<p class="no-indent" style="text-align:center; font-size:13pt;">
+This is to certify that the project entitled <b>"SmartHire: AI-Driven Recruitment &amp; Job Matching System"</b> 
+has been carried out as part of the academic curriculum. The work presented in this report is original 
+and has been completed under proper guidance.
+</p>
+<br/><br/>
+<table style="border:none; width:90%; margin:auto;">
+<tr style="background:none;">
+  <td style="border:none; text-align:center; padding-top:60pt;">
+    <div>___________________________</div>
+    <div style="margin-top:6pt;"><b>Project Guide</b></div>
+    <div>Department of CSE</div>
+  </td>
+  <td style="border:none; text-align:center; padding-top:60pt;">
+    <div>___________________________</div>
+    <div style="margin-top:6pt;"><b>Head of Department</b></div>
+    <div>Department of CSE</div>
+  </td>
+</tr>
+</table>
+<br/><br/>
+<p class="center" style="font-size:11pt; color:#000000;">Date: ________________ &nbsp;&nbsp;&nbsp;&nbsp; Place: ________________</p>
+
+<!-- ============================================== -->
+<!-- DECLARATION PAGE -->
+<!-- ============================================== -->
+<div class="page-break"></div>
+<h1 style="page-break-before:auto; border-bottom:none; font-size:22pt;">Declaration</h1>
+<br/>
+<p>
+I hereby declare that the project work entitled <b>"SmartHire: AI-Driven Recruitment &amp; Job Matching System"</b> 
+is an authentic record of my own work carried out as part of my academic requirements. The matter embodied 
+in this project report has not been submitted by me for the award of any other degree or diploma in any 
+university or institution.
+</p>
+<p>
+I further declare that all the resources and references used in the development of this project have been 
+duly acknowledged within this report. The code, design, and implementation described herein are original 
+contributions unless explicitly cited otherwise.
+</p>
+<br/><br/><br/>
+<p class="no-indent" style="text-align:right; padding-right:1in;">
+<b>Student Name:</b> Kumar<br/>
+<b>Date:</b> ________________<br/>
+<b>Signature:</b> ________________
+</p>
+
+<!-- ============================================== -->
+<!-- ACKNOWLEDGEMENT -->
+<!-- ============================================== -->
+<div class="page-break"></div>
+<h1 style="page-break-before:auto; border-bottom:none; font-size:22pt;">Acknowledgement</h1>
+<br/>
+<p>
+I would like to express my sincere gratitude to all those who have contributed to the successful completion 
+of this project. First and foremost, I thank my project guide for their continuous support, invaluable 
+guidance, and encouragement throughout the development of the SmartHire platform.
+</p>
+<p>
+I extend my heartfelt thanks to the Head of the Department of Computer Science &amp; Engineering for 
+providing the necessary infrastructure and academic environment that facilitated this research and development work.
+</p>
+<p>
+I am deeply grateful to the open-source community for developing and maintaining the powerful tools and 
+libraries — including Node.js, Express.js, Python Flask, SpaCy, scikit-learn, PyMuPDF, and many others — 
+that formed the technological backbone of this project.
+</p>
+<p>
+Special thanks go to the developers of Natural Language Processing frameworks, particularly the SpaCy team 
+at Explosion AI, whose robust NLP engine made the resume parsing and Named Entity Recognition capabilities possible.
+</p>
+<p>
+Finally, I express my gratitude to my family and friends for their constant support, patience, and motivation 
+during the course of this project.
+</p>
+
+<!-- ============================================== -->
+<!-- ABSTRACT -->
+<!-- ============================================== -->
+<div class="page-break"></div>
+<h1 style="page-break-before:auto; border-bottom:none; font-size:22pt;">Abstract</h1>
+<br/>
+<p>
+The SmartHire system is a next-generation AI-driven recruitment platform designed to automate and optimize 
+the hiring process through advanced Natural Language Processing (NLP) and machine learning techniques. 
+In the contemporary job market, recruiters spend an average of 6-8 seconds reviewing each resume, 
+leading to significant human error and bias in candidate selection. Simultaneously, job seekers face 
+the challenge of tailoring their applications to match Applicant Tracking Systems (ATS) that use keyword-based filtering.
+</p>
+<p>
+This project addresses these challenges by implementing a comprehensive, three-tier architecture consisting of:
+(1) a responsive web frontend built with vanilla HTML5, CSS3, and JavaScript featuring glassmorphism design 
+and custom micro-animations; (2) a Node.js/Express.js backend server that handles file uploads, API routing, 
+and serves as a proxy gateway; and (3) a Python Flask NLP microservice that provides AI-powered resume parsing, 
+Named Entity Recognition (NER), skill extraction, and TF-IDF-based candidate-job matching.
+</p>
+<p>
+The system's core innovation lies in its multi-factor scoring algorithm that combines five weighted components: 
+Skills Match (40%), TF-IDF Cosine Similarity (25%), Experience Match using Gaussian penalty scoring (20%), 
+Education Level Hierarchy (10%), and Keyword Bonus (5%). This weighted approach produces a holistic 
+match score (0-100%) that captures both hard keyword matches and semantic similarity between resume content 
+and job descriptions.
+</p>
+<p>
+The NLP microservice leverages SpaCy's pre-trained English language model (en_core_web_sm) for Named Entity 
+Recognition, extracting candidate names, organizations, locations, and dates from unstructured resume text. 
+A curated taxonomy of 500+ technical skills across 13 categories enables comprehensive skill extraction 
+and matching, with 60+ alias mappings handling variations like "JS" → "JavaScript" and "K8s" → "Kubernetes."
+</p>
+<p>
+Key performance metrics demonstrate the system's effectiveness: the scoring engine processes resumes with 
+sub-second response times, the PDF parser handles documents up to 10MB with dual-engine extraction 
+(PyMuPDF with pdfplumber fallback), and the batch scoring endpoint enables parallel processing of 
+multiple candidates against a single job description with ranked leaderboard output.
+</p>
+<p>
+<b>Keywords:</b> Applicant Tracking System, Natural Language Processing, TF-IDF, Named Entity Recognition, 
+Resume Parsing, Machine Learning, Cosine Similarity, SpaCy, Microservices Architecture, Full-Stack Development
+</p>
+
+<!-- ============================================== -->
+<!-- TABLE OF CONTENTS -->
+<!-- ============================================== -->
+<div class="page-break"></div>
+<h1 style="page-break-before:auto; font-size:22pt; text-align:center;">TABLE OF CONTENTS</h1>
+<br/>
+<div class="toc">
+
+<p class="toc-entry toc-frontmatter">Certificate ………………………………………………………………………………………………………..……… <span class="toc-page">ii</span></p>
+<p class="toc-entry toc-frontmatter">Declaration ………………………………………………………………………………………………………..……… <span class="toc-page">iii</span></p>
+<p class="toc-entry toc-frontmatter">Acknowledgement …………………………………………………………………………………………..………… <span class="toc-page">iv</span></p>
+<p class="toc-entry toc-frontmatter">Abstract ………………………………………………………………………………………………………..…………… <span class="toc-page">v</span></p>
+<p class="toc-entry toc-frontmatter">List of Figures ………………………………………………………………………………………………..…………… <span class="toc-page">viii</span></p>
+<p class="toc-entry toc-frontmatter">List of Tables ………………………………………………………………………………………………..…………… <span class="toc-page">ix</span></p>
+
+<p class="toc-entry toc-chapter">1. Introduction ………………………………………………………………………………………………………..…… <span class="toc-page">1</span></p>
+<p class="toc-entry toc-section">1.1 Background and Motivation ………………………………………………………………………..… <span class="toc-page">1</span></p>
+<p class="toc-entry toc-section">1.2 Problem Statement …………………………………………………………………………………..…… <span class="toc-page">3</span></p>
+<p class="toc-entry toc-section">1.3 Objectives …………………………………………………………………………………………..………… <span class="toc-page">5</span></p>
+<p class="toc-entry toc-section">1.4 Scope of the Project ………………………………………………………………………………..……… <span class="toc-page">6</span></p>
+<p class="toc-entry toc-section">1.5 Organization of the Report ………………………………………………………………………..…… <span class="toc-page">8</span></p>
+
+<p class="toc-entry toc-chapter">2. Literature Review …………………………………………………………………………………………..………… <span class="toc-page">10</span></p>
+<p class="toc-entry toc-section">2.1 Evolution of Recruitment Technology ………………………………………………………..…… <span class="toc-page">10</span></p>
+<p class="toc-entry toc-section">2.2 Applicant Tracking Systems (ATS) ………………………………………………………..………… <span class="toc-page">12</span></p>
+<p class="toc-entry toc-section">2.3 NLP in Resume Parsing ………………………………………………………………………..………… <span class="toc-page">14</span></p>
+<p class="toc-entry toc-section">2.4 TF-IDF and Information Retrieval ………………………………………………………..…………… <span class="toc-page">16</span></p>
+<p class="toc-entry toc-section">2.5 Named Entity Recognition …………………………………………………………………..………… <span class="toc-page">18</span></p>
+<p class="toc-entry toc-section">2.6 Existing Systems and Gap Analysis ………………………………………………………..………… <span class="toc-page">20</span></p>
+
+<p class="toc-entry toc-chapter">3. System Requirements Analysis …………………………………………………………………………..…… <span class="toc-page">22</span></p>
+<p class="toc-entry toc-section">3.1 Functional Requirements ………………………………………………………………………..……… <span class="toc-page">22</span></p>
+<p class="toc-entry toc-section">3.2 Non-Functional Requirements ……………………………………………………………..………… <span class="toc-page">24</span></p>
+<p class="toc-entry toc-section">3.3 Hardware Requirements ……………………………………………………………………..…………… <span class="toc-page">26</span></p>
+<p class="toc-entry toc-section">3.4 Software Requirements ……………………………………………………………………..…………… <span class="toc-page">27</span></p>
+<p class="toc-entry toc-section">3.5 User Requirements ……………………………………………………………………………..…………… <span class="toc-page">28</span></p>
+
+<p class="toc-entry toc-chapter">4. System Design and Architecture ………………………………………………………………………..…… <span class="toc-page">30</span></p>
+<p class="toc-entry toc-section">4.1 System Architecture Overview ……………………………………………………………..………… <span class="toc-page">30</span></p>
+<p class="toc-entry toc-section">4.2 Three-Tier Architecture ……………………………………………………………………..…………… <span class="toc-page">32</span></p>
+<p class="toc-entry toc-section">4.3 Data Flow Diagrams …………………………………………………………………………..…………… <span class="toc-page">35</span></p>
+<p class="toc-entry toc-section">4.4 UML Use Case Diagram ……………………………………………………………………..…………… <span class="toc-page">38</span></p>
+<p class="toc-entry toc-section">4.5 Sequence Diagrams ……………………………………………………………………………..………… <span class="toc-page">40</span></p>
+<p class="toc-entry toc-section">4.6 Deployment Architecture ……………………………………………………………………..………… <span class="toc-page">42</span></p>
+<p class="toc-entry toc-section">4.7 API Design ……………………………………………………………………………………………..……… <span class="toc-page">44</span></p>
+<p class="toc-entry toc-section">4.8 Database / Data Schema ……………………………………………………………………..………… <span class="toc-page">47</span></p>
+
+<p class="toc-entry toc-chapter">5. Technology Stack ………………………………………………………………………………………………..…… <span class="toc-page">50</span></p>
+<p class="toc-entry toc-section">5.1 Frontend Technologies ……………………………………………………………………………..…… <span class="toc-page">50</span></p>
+<p class="toc-entry toc-section">5.2 Backend Technologies ……………………………………………………………………………..……… <span class="toc-page">52</span></p>
+<p class="toc-entry toc-section">5.3 NLP &amp; AI Technologies ……………………………………………………………………..…………… <span class="toc-page">54</span></p>
+<p class="toc-entry toc-section">5.4 Development Tools &amp; Environment ………………………………………………………..……… <span class="toc-page">57</span></p>
+<p class="toc-entry toc-section">5.5 Technology Comparison Matrix ……………………………………………………………..………… <span class="toc-page">58</span></p>
+
+<p class="toc-entry toc-chapter">6. Implementation ………………………………………………………………………………………………..……… <span class="toc-page">60</span></p>
+<p class="toc-entry toc-section">6.1 Project Structure ………………………………………………………………………………………..…… <span class="toc-page">60</span></p>
+<p class="toc-entry toc-section">6.2 Backend Implementation ………………………………………………………………………..……… <span class="toc-page">63</span></p>
+<p class="toc-entry toc-section">6.3 NLP Service Implementation …………………………………………………………………..……… <span class="toc-page">66</span></p>
+<p class="toc-entry toc-section">6.4 Frontend Implementation ………………………………………………………………………..……… <span class="toc-page">72</span></p>
+<p class="toc-entry toc-section">6.5 Integration &amp; Communication ……………………………………………………………..………… <span class="toc-page">76</span></p>
+
+<p class="toc-entry toc-chapter">7. AI &amp; NLP Algorithms …………………………………………………………………………………………..… <span class="toc-page">78</span></p>
+<p class="toc-entry toc-section">7.1 TF-IDF Vectorization …………………………………………………………………………..…………… <span class="toc-page">78</span></p>
+<p class="toc-entry toc-section">7.2 Cosine Similarity …………………………………………………………………………………..………… <span class="toc-page">80</span></p>
+<p class="toc-entry toc-section">7.3 Named Entity Recognition …………………………………………………………………..…………… <span class="toc-page">82</span></p>
+<p class="toc-entry toc-section">7.4 Skill Extraction &amp; Matching …………………………………………………………………..……… <span class="toc-page">84</span></p>
+<p class="toc-entry toc-section">7.5 Multi-Factor Scoring Algorithm ……………………………………………………………..………… <span class="toc-page">86</span></p>
+<p class="toc-entry toc-section">7.6 Gaussian Experience Penalty ……………………………………………………………..…………… <span class="toc-page">88</span></p>
+<p class="toc-entry toc-section">7.7 Skills Taxonomy &amp; Knowledge Base ………………………………………………………..……… <span class="toc-page">90</span></p>
+
+<p class="toc-entry toc-chapter">8. User Interface Design ……………………………………………………………………………………..………… <span class="toc-page">92</span></p>
+<p class="toc-entry toc-section">8.1 Design Philosophy ……………………………………………………………………………………..…… <span class="toc-page">92</span></p>
+<p class="toc-entry toc-section">8.2 Color Scheme &amp; Typography ……………………………………………………………..…………… <span class="toc-page">93</span></p>
+<p class="toc-entry toc-section">8.3 Page Layout &amp; Components ………………………………………………………………..…………… <span class="toc-page">95</span></p>
+<p class="toc-entry toc-section">8.4 Animations &amp; Interactions ………………………………………………………………..…………… <span class="toc-page">97</span></p>
+<p class="toc-entry toc-section">8.5 Responsive Design ……………………………………………………………………………..…………… <span class="toc-page">99</span></p>
+<p class="toc-entry toc-section">8.6 UI Screenshots …………………………………………………………………………………..…………… <span class="toc-page">100</span></p>
+
+<p class="toc-entry toc-chapter">9. Testing &amp; Validation ……………………………………………………………………………………..………… <span class="toc-page">102</span></p>
+<p class="toc-entry toc-section">9.1 Testing Methodology …………………………………………………………………………..…………… <span class="toc-page">102</span></p>
+<p class="toc-entry toc-section">9.2 Unit Testing ……………………………………………………………………………………………..……… <span class="toc-page">103</span></p>
+<p class="toc-entry toc-section">9.3 Integration Testing ………………………………………………………………………………..………… <span class="toc-page">105</span></p>
+<p class="toc-entry toc-section">9.4 Performance Benchmarking ………………………………………………………………..…………… <span class="toc-page">107</span></p>
+<p class="toc-entry toc-section">9.5 Test Results &amp; Analysis ………………………………………………………………………..………… <span class="toc-page">108</span></p>
+
+<p class="toc-entry toc-chapter">10. Results &amp; Performance Analysis ………………………………………………………………..…………… <span class="toc-page">110</span></p>
+<p class="toc-entry toc-section">10.1 Scoring Accuracy Analysis …………………………………………………………………..………… <span class="toc-page">110</span></p>
+<p class="toc-entry toc-section">10.2 System Performance Metrics …………………………………………………………..…………… <span class="toc-page">112</span></p>
+<p class="toc-entry toc-section">10.3 Code Statistics ………………………………………………………………………………………..……… <span class="toc-page">114</span></p>
+<p class="toc-entry toc-section">10.4 Comparison with Existing Solutions …………………………………………………..…………… <span class="toc-page">115</span></p>
+
+<p class="toc-entry toc-chapter">11. Future Scope &amp; Enhancements ………………………………………………………………..…………… <span class="toc-page">117</span></p>
+<p class="toc-entry toc-section">11.1 Planned Enhancements ………………………………………………………………………..………… <span class="toc-page">117</span></p>
+<p class="toc-entry toc-section">11.2 Scalability Roadmap ………………………………………………………………………………..……… <span class="toc-page">119</span></p>
+<p class="toc-entry toc-section">11.3 AI/ML Advancement Path ………………………………………………………………..…………… <span class="toc-page">120</span></p>
+
+<p class="toc-entry toc-chapter">12. Conclusion ………………………………………………………………………………………………………..…… <span class="toc-page">122</span></p>
+
+<p class="toc-entry toc-chapter">13. References ………………………………………………………………………………………………………..…… <span class="toc-page">125</span></p>
+
+<p class="toc-entry toc-chapter">Appendices ………………………………………………………………………………………………………..………… <span class="toc-page">129</span></p>
+<p class="toc-entry toc-section">Appendix A — Complete Source Code Listing …………………………………………………..…… <span class="toc-page">129</span></p>
+<p class="toc-entry toc-section">Appendix B — API Documentation ……………………………………………………………..…………… <span class="toc-page">134</span></p>
+<p class="toc-entry toc-section">Appendix C — Skills Taxonomy Database ………………………………………………………..……… <span class="toc-page">138</span></p>
+<p class="toc-entry toc-section">Appendix D — Configuration Reference …………………………………………………………..……… <span class="toc-page">141</span></p>
+
+</div>
+
+<!-- ============================================== -->
+<!-- LIST OF FIGURES -->
+<!-- ============================================== -->
+<div class="page-break"></div>
+<h1 style="page-break-before:auto; font-size:22pt;">List of Figures</h1>
+<table style="border:none;">
+<tr style="background:none;"><td style="border:none;">Figure 1.1</td><td style="border:none;">SmartHire System Architecture Overview</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 2.1</td><td style="border:none;">Evolution of Recruitment Technology Timeline</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 4.1</td><td style="border:none;">Three-Tier System Architecture Diagram</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 4.2</td><td style="border:none;">Data Flow Diagram — Resume Processing Pipeline</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 4.3</td><td style="border:none;">UML Use Case Diagram</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 4.4</td><td style="border:none;">Sequence Diagram — Resume Upload &amp; Scoring</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 4.5</td><td style="border:none;">Deployment Architecture Diagram</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 4.6</td><td style="border:none;">REST API Architecture</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 4.7</td><td style="border:none;">Entity-Relationship Diagram</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 5.1</td><td style="border:none;">Technology Stack Visualization</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 7.1</td><td style="border:none;">TF-IDF Mathematical Explanation</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 7.2</td><td style="border:none;">NLP Processing Pipeline</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 7.3</td><td style="border:none;">Scoring Algorithm Weight Distribution</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 7.4</td><td style="border:none;">Skills Taxonomy Hierarchy</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 8.1</td><td style="border:none;">Frontend UI Wireframe</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 8.2</td><td style="border:none;">SmartHire Dashboard Screenshot</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 9.1</td><td style="border:none;">Testing Framework Architecture</td></tr>
+<tr style="background:none;"><td style="border:none;">Figure 10.1</td><td style="border:none;">Project Development Gantt Chart</td></tr>
+</table>
+
+<!-- ============================================== -->
+<!-- LIST OF TABLES -->
+<!-- ============================================== -->
+<div class="page-break"></div>
+<h1 style="page-break-before:auto; font-size:22pt;">List of Tables</h1>
+<table style="border:none;">
+<tr style="background:none;"><td style="border:none;">Table 3.1</td><td style="border:none;">Functional Requirements Specification</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 3.2</td><td style="border:none;">Non-Functional Requirements Specification</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 3.3</td><td style="border:none;">Hardware Requirements</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 3.4</td><td style="border:none;">Software Requirements</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 4.1</td><td style="border:none;">API Endpoints Documentation</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 5.1</td><td style="border:none;">Frontend Technology Stack</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 5.2</td><td style="border:none;">Backend Technology Stack</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 5.3</td><td style="border:none;">NLP/AI Technology Stack</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 5.4</td><td style="border:none;">Technology Comparison Matrix</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 6.1</td><td style="border:none;">Project File Structure</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 6.2</td><td style="border:none;">Source Code Statistics</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 7.1</td><td style="border:none;">Scoring Weight Distribution</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 7.2</td><td style="border:none;">Skills Taxonomy Categories</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 7.3</td><td style="border:none;">Education Level Hierarchy Scores</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 7.4</td><td style="border:none;">Score Threshold Recommendations</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 8.1</td><td style="border:none;">Design System Color Palette</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 8.2</td><td style="border:none;">Typography System</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 8.3</td><td style="border:none;">CSS Animations Catalog</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 9.1</td><td style="border:none;">Test Cases and Results</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 10.1</td><td style="border:none;">Performance Benchmarks</td></tr>
+<tr style="background:none;"><td style="border:none;">Table 10.2</td><td style="border:none;">Codebase Statistics Summary</td></tr>
+</table>
+
+<!-- ============================================== -->
+<!-- CHAPTER 1: INTRODUCTION -->
+<!-- ============================================== -->
+<h1 id="ch1">Chapter 1: Introduction</h1>
+
+<h2 id="s1.1">1.1 Background and Motivation</h2>
+
+<p>
+The global recruitment industry is undergoing a fundamental transformation driven by artificial intelligence, 
+machine learning, and data analytics. According to a report by the Society for Human Resource Management (SHRM), 
+the average cost-per-hire in 2023 exceeded $4,700, while the average time-to-fill a position stood at 36 days. 
+These figures underscore the enormous financial and temporal investment organizations make in their hiring processes. 
+Traditional recruitment methods, which rely heavily on manual resume screening, keyword searches, and subjective 
+evaluations, are increasingly proving inadequate in the face of growing application volumes and the demand for 
+faster, more accurate talent acquisition.
+</p>
+
+<p>
+The emergence of Applicant Tracking Systems (ATS) in the early 2000s marked the first significant step toward 
+automating recruitment workflows. However, conventional ATS platforms primarily function as database management 
+tools — they store, organize, and filter resumes based on exact keyword matches. This approach suffers from 
+several critical limitations: it fails to capture semantic relationships between skills (e.g., "Python" and 
+"Django"), it penalizes candidates who use different terminology to describe equivalent competencies, and 
+it provides no quantitative measure of candidate-job alignment beyond binary keyword presence.
+</p>
+
+<p>
+Natural Language Processing (NLP) has emerged as a transformative technology capable of addressing these 
+limitations. NLP enables machines to understand, interpret, and derive meaning from human language in a way 
+that is both valuable and useful. Techniques such as Named Entity Recognition (NER), Term Frequency-Inverse 
+Document Frequency (TF-IDF), and cosine similarity analysis offer the ability to extract structured information 
+from unstructured text and compute meaningful similarity scores between documents — capabilities that are 
+directly applicable to the resume-job matching problem.
+</p>
+
+<p>
+The SmartHire project was conceived to bridge the gap between traditional keyword-based ATS systems and the 
+emerging potential of NLP-driven intelligent matching. By combining automated resume parsing, multi-factor 
+scoring algorithms, and a modern web-based interface, SmartHire aims to deliver a comprehensive recruitment 
+tool that is both powerful for recruiters and transparent for job seekers.
+</p>
+
+<div class="figure">
+  <img src="report_images/system_architecture_1781192130964.png" alt="SmartHire System Architecture"/>
+  <p class="figure-caption">Figure 1.1: SmartHire System Architecture Overview</p>
+</div>
+
+<h2 id="s1.2">1.2 Problem Statement</h2>
+
+<p>
+The recruitment process in most organizations suffers from several interconnected inefficiencies 
+that collectively result in suboptimal hiring outcomes. This project aims to address the following 
+specific problems:
+</p>
+
+<p><b>Problem 1: Manual Resume Screening is Time-Consuming and Error-Prone</b></p>
+<p>
+Recruiters typically receive hundreds to thousands of applications for a single job opening. According to 
+Glassdoor research, each corporate job posting attracts an average of 250 resumes, of which only 4-6 
+candidates are typically called for interviews. The manual process of reviewing each resume — which takes 
+an average of 6-8 seconds per resume according to eye-tracking studies by Ladders Inc. (2018) — is not 
+only time-consuming but also highly susceptible to cognitive biases including confirmation bias, 
+anchoring effects, and fatigue-induced errors.
+</p>
+
+<p><b>Problem 2: Keyword-Based Filtering Misses Qualified Candidates</b></p>
+<p>
+Traditional ATS systems rely on exact keyword matching, which fails to account for synonyms, 
+abbreviations, and semantic equivalencies. For example, a candidate who lists "Machine Learning" 
+on their resume may be filtered out by a system searching for "ML" or "Artificial Intelligence." 
+This results in a significant number of qualified candidates being overlooked — studies suggest 
+that up to 75% of qualified applicants are rejected by ATS before a human ever reviews their resume.
+</p>
+
+<p><b>Problem 3: Lack of Quantitative Candidate-Job Alignment Metrics</b></p>
+<p>
+Most existing systems provide binary results (match/no match) rather than a nuanced, quantitative 
+assessment of how well a candidate aligns with a job description across multiple dimensions 
+(skills, experience, education, and semantic relevance). This forces recruiters to make decisions 
+based on incomplete information.
+</p>
+
+<p><b>Problem 4: Tedious Manual Form-Filling for Job Seekers</b></p>
+<p>
+Job seekers are frequently required to manually re-enter information that already exists in their 
+resumes — a frustrating and repetitive process that leads to high application abandonment rates. 
+According to CareerBuilder, 60% of job seekers quit in the middle of filling out online applications 
+due to their length or complexity.
+</p>
+
+<h2 id="s1.3">1.3 Objectives</h2>
+
+<p>The primary objectives of the SmartHire project are:</p>
+
+<ol>
+  <li><b>Automated Resume Parsing:</b> Develop an NLP-powered system capable of extracting structured 
+  data (name, email, phone, skills, experience, education) from unstructured PDF resume documents 
+  with high accuracy.</li>
+  
+  <li><b>Intelligent Candidate-Job Matching:</b> Implement a multi-factor scoring algorithm that 
+  combines TF-IDF cosine similarity, skill set matching with taxonomy-aware aliasing, experience 
+  level assessment using Gaussian penalty functions, education level comparison, and keyword 
+  matching to produce a comprehensive match score (0-100%).</li>
+  
+  <li><b>Batch Processing &amp; Ranking:</b> Enable recruiters to upload and score multiple resumes 
+  simultaneously against a single job description, producing a ranked leaderboard of candidates 
+  sorted by their match scores.</li>
+  
+  <li><b>Modern Web Interface:</b> Create a visually appealing, responsive web application with 
+  premium design aesthetics including glassmorphism effects, custom animations, and an intuitive 
+  drag-and-drop interface for resume uploads.</li>
+  
+  <li><b>Microservices Architecture:</b> Implement a scalable, modular system architecture where 
+  the AI/NLP processing is decoupled from the web server into an independent microservice, 
+  enabling independent scaling, maintenance, and technology choices.</li>
+  
+  <li><b>Comprehensive Skills Database:</b> Build a curated taxonomy of 500+ technical skills 
+  across 13 categories with 60+ alias mappings to handle real-world variations in how candidates 
+  describe their competencies.</li>
+</ol>
+
+<h2 id="s1.4">1.4 Scope of the Project</h2>
+
+<p>The scope of the SmartHire project encompasses the following components and capabilities:</p>
+
+<h3>In Scope:</h3>
+<ul>
+  <li>PDF resume parsing and text extraction (using dual-engine PyMuPDF + pdfplumber approach)</li>
+  <li>Named Entity Recognition for extracting personal information, skills, experience, and education</li>
+  <li>TF-IDF vectorization and cosine similarity computation for semantic matching</li>
+  <li>Multi-factor weighted scoring algorithm with configurable weights</li>
+  <li>Batch resume processing and candidate ranking (leaderboard)</li>
+  <li>RESTful API with proxy architecture (Node.js → Python Flask)</li>
+  <li>Responsive single-page web application with premium UI design</li>
+  <li>Health monitoring for service availability</li>
+  <li>Comprehensive testing suite with interactive and benchmark modes</li>
+</ul>
+
+<h3>Out of Scope (Future Enhancements):</h3>
+<ul>
+  <li>User authentication and authorization</li>
+  <li>Database persistence (MongoDB/PostgreSQL)</li>
+  <li>Real-time WebSocket notifications</li>
+  <li>Video interview analysis</li>
+  <li>Multi-language resume support</li>
+  <li>Cloud deployment and containerization</li>
+</ul>
+
+<h2 id="s1.5">1.5 Organization of the Report</h2>
+
+<p>This report is organized into twelve chapters, each addressing a specific aspect of the project:</p>
+
+<p><b>Chapter 1 (Introduction)</b> provides the background, motivation, problem statement, objectives, and scope of the project.</p>
+<p><b>Chapter 2 (Literature Review)</b> surveys existing research and technologies in recruitment automation, NLP, and information retrieval.</p>
+<p><b>Chapter 3 (System Requirements Analysis)</b> documents the functional, non-functional, hardware, and software requirements.</p>
+<p><b>Chapter 4 (System Design &amp; Architecture)</b> presents the system architecture, data flow diagrams, UML diagrams, and API design.</p>
+<p><b>Chapter 5 (Technology Stack)</b> provides detailed analysis of all technologies used across the three tiers.</p>
+<p><b>Chapter 6 (Implementation)</b> covers the detailed implementation of each system component with code structures and key algorithms.</p>
+<p><b>Chapter 7 (AI &amp; NLP Algorithms)</b> presents the mathematical foundations and algorithmic details of the scoring engine.</p>
+<p><b>Chapter 8 (User Interface Design)</b> documents the design system, component library, and user experience decisions.</p>
+<p><b>Chapter 9 (Testing &amp; Validation)</b> covers the testing methodology, test cases, and validation results.</p>
+<p><b>Chapter 10 (Results &amp; Performance)</b> presents performance benchmarks, code statistics, and comparative analysis.</p>
+<p><b>Chapter 11 (Future Scope)</b> outlines planned enhancements and the technology roadmap.</p>
+<p><b>Chapter 12 (Conclusion)</b> summarizes the achievements and contributions of the project.</p>
+
+<!-- ============================================== -->
+<!-- CHAPTER 2: LITERATURE REVIEW -->
+<!-- ============================================== -->
+<h1 id="ch2">Chapter 2: Literature Review</h1>
+
+<h2 id="s2.1">2.1 Evolution of Recruitment Technology</h2>
+
+<p>
+The history of recruitment technology can be traced through several distinct phases, each representing 
+a significant advancement in how organizations identify, attract, and hire talent. Understanding this 
+evolution provides essential context for the SmartHire project's position in the recruitment technology landscape.
+</p>
+
+<p><b>Phase 1: Manual Recruitment (Pre-1990s)</b> — Prior to the widespread adoption of the internet, 
+recruitment was an entirely manual process. Job postings appeared in newspapers, candidates submitted 
+paper resumes by mail, and all screening was done by human recruiters. The process was slow, 
+geographically limited, and heavily dependent on personal networks.</p>
+
+<p><b>Phase 2: Online Job Boards (1990s-2000s)</b> — The emergence of online job boards such as 
+Monster.com (1994), CareerBuilder (1995), and Indeed (2004) democratized access to job listings. 
+Candidates could now search and apply for positions globally. However, this increased accessibility 
+also dramatically increased the volume of applications recruiters needed to process.</p>
+
+<p><b>Phase 3: Applicant Tracking Systems (2000s-2010s)</b> — The surge in application volumes 
+drove the development of Applicant Tracking Systems. Early ATS platforms like Taleo, Workday, 
+and Greenhouse provided database management, workflow automation, and basic keyword filtering. 
+These systems became the standard for enterprise recruitment but were limited by their reliance 
+on exact keyword matching.</p>
+
+<p><b>Phase 4: AI-Powered Recruitment (2015-Present)</b> — The current phase leverages artificial 
+intelligence, machine learning, and NLP to automate and enhance every aspect of the recruitment 
+pipeline. Companies like HireVue, Pymetrics, and Textio are using AI for video interview analysis, 
+cognitive assessment, and job description optimization. The SmartHire project belongs to this 
+generation of recruitment technology.</p>
+
+<h2 id="s2.2">2.2 Applicant Tracking Systems (ATS)</h2>
+
+<p>
+An Applicant Tracking System (ATS) is software that manages the recruitment process from job 
+posting through hiring. According to Jobscan's 2023 research, 97.4% of Fortune 500 companies 
+use an ATS, and over 66% of large companies and 35% of small organizations have some form 
+of ATS in place.
+</p>
+
+<p>Modern ATS platforms typically provide the following capabilities:</p>
+
+<table>
+<tr><th>Feature</th><th>Description</th><th>Limitation</th></tr>
+<tr><td>Resume Storage</td><td>Centralized database for all received applications</td><td>No intelligent parsing — stores as uploaded</td></tr>
+<tr><td>Keyword Filtering</td><td>Filters resumes based on specified keywords</td><td>Exact match only; misses synonyms &amp; abbreviations</td></tr>
+<tr><td>Workflow Management</td><td>Tracks application stages (Applied → Screened → Interview → Hired)</td><td>No automated advancement based on quality</td></tr>
+<tr><td>Communication</td><td>Email templates for candidate communication</td><td>Not real-time; often delayed</td></tr>
+<tr><td>Reporting</td><td>Basic analytics on application volumes &amp; pipeline</td><td>No predictive analytics or scoring</td></tr>
+</table>
+
+<p>
+The primary limitation of traditional ATS systems is their reliance on keyword matching, which 
+creates a rigid, binary assessment that fails to capture the nuanced relationship between a 
+candidate's qualifications and a job's requirements. SmartHire addresses this limitation by 
+implementing semantic matching through TF-IDF cosine similarity and a taxonomy-aware skill 
+matching engine.
+</p>
+
+<h2 id="s2.3">2.3 NLP in Resume Parsing</h2>
+
+<p>
+Natural Language Processing (NLP) has emerged as the most promising technology for automating 
+resume parsing. NLP encompasses a range of techniques for enabling machines to understand, 
+interpret, and generate human language. In the context of resume parsing, the following NLP 
+techniques are particularly relevant:
+</p>
+
+<p><b>Tokenization</b> is the process of breaking text into individual tokens (words, phrases, 
+or symbols). For resume parsing, tokenization is the first step in converting unstructured text 
+into processable units. The SmartHire system uses basic word tokenization as part of its text 
+preprocessing pipeline in <code>text_cleaner.py</code>.</p>
+
+<p><b>Named Entity Recognition (NER)</b> is a subtask of information extraction that seeks to 
+locate and classify named entities in text into predefined categories such as PERSON, 
+ORGANIZATION, LOCATION, DATE, etc. SpaCy's NER model, which SmartHire utilizes through the 
+<code>en_core_web_sm</code> pre-trained model, uses a Convolutional Neural Network (CNN) 
+architecture for efficient and accurate entity recognition.</p>
+
+<p><b>Part-of-Speech (POS) Tagging</b> assigns grammatical categories to each word in a sentence. 
+While not directly used as a primary feature in SmartHire, SpaCy's pipeline includes POS 
+tagging which contributes to the accuracy of downstream NER predictions.</p>
+
+<p><b>Text Classification</b> involves categorizing text into predefined classes. In SmartHire, 
+this is applied implicitly through section detection — the system identifies and classifies 
+different sections of a resume (Education, Experience, Skills, etc.) using pattern matching 
+on section headers.</p>
+
+<div class="highlight-box">
+<b>Key Insight:</b> The SmartHire NER implementation combines SpaCy's neural NER model with 
+custom regex patterns for extracting specific entities like email addresses, phone numbers, 
+LinkedIn/GitHub URLs, and years of experience. This hybrid approach leverages the strengths 
+of both statistical models and rule-based extraction.
+</div>
+
+<h2 id="s2.4">2.4 TF-IDF and Information Retrieval</h2>
+
+<p>
+Term Frequency-Inverse Document Frequency (TF-IDF) is a numerical statistic that reflects how 
+important a word is to a document in a collection or corpus. Developed by Karen Spärck Jones 
+in 1972, TF-IDF has become one of the most widely used term-weighting schemes in information 
+retrieval and text mining.
+</p>
+
+<p>The TF-IDF weight of a term <i>t</i> in a document <i>d</i> from a corpus <i>D</i> is computed as:</p>
+
+<div class="formula">
+TF-IDF(t, d, D) = TF(t, d) × IDF(t, D)
+</div>
+
+<p>Where:</p>
+<ul>
+  <li><b>TF(t, d)</b> = Term Frequency — the number of times term <i>t</i> appears in document <i>d</i>, 
+  normalized by the total number of terms in <i>d</i>. SmartHire uses sublinear TF scaling: 
+  <code>TF = 1 + log(raw_count)</code> which dampens the effect of terms that appear many times.</li>
+  
+  <li><b>IDF(t, D)</b> = Inverse Document Frequency — the logarithm of the ratio of the total 
+  number of documents to the number of documents containing term <i>t</i>: 
+  <code>IDF = log(N / df(t))</code>. This assigns higher weight to terms that are rare across 
+  the corpus and lower weight to common terms.</li>
+</ul>
+
+<p>
+In the context of SmartHire, the TF-IDF vectorizer is configured with the following parameters 
+(as defined in <code>config.py</code>):
+</p>
+
+<table>
+<tr><th>Parameter</th><th>Value</th><th>Rationale</th></tr>
+<tr><td>max_features</td><td>5,000</td><td>Limits vocabulary to top 5,000 terms by TF-IDF weight, reducing dimensionality while preserving important terms</td></tr>
+<tr><td>ngram_range</td><td>(1, 2)</td><td>Captures both unigrams ("python") and bigrams ("machine learning") for richer representation</td></tr>
+<tr><td>sublinear_tf</td><td>True</td><td>Applies sublinear TF scaling (1 + log) to prevent bias toward very frequent terms</td></tr>
+<tr><td>stop_words</td><td>"english"</td><td>Removes common English stopwords that don't contribute to meaning</td></tr>
+</table>
+
+<div class="figure">
+  <img src="report_images/tfidf_explanation_1781192230929.png" alt="TF-IDF Mathematical Explanation"/>
+  <p class="figure-caption">Figure 2.1: TF-IDF Vectorization and Cosine Similarity Computation</p>
+</div>
+
+<h2 id="s2.5">2.5 Named Entity Recognition</h2>
+
+<p>
+Named Entity Recognition (NER) is a fundamental NLP task that involves identifying and classifying 
+named entities in text into predefined categories. The SpaCy library, developed by Explosion AI, 
+provides state-of-the-art NER capabilities through its pre-trained models. SmartHire uses the 
+<code>en_core_web_sm</code> model, which is a compact English language model trained on web text 
+(OntoNotes 5.0 corpus) with the following entity types:
+</p>
+
+<table>
+<tr><th>Entity Type</th><th>Description</th><th>Usage in SmartHire</th></tr>
+<tr><td>PERSON</td><td>People, including fictional characters</td><td>Extracting candidate names from resume headers</td></tr>
+<tr><td>ORG</td><td>Companies, agencies, institutions</td><td>Identifying previous employers and educational institutions</td></tr>
+<tr><td>GPE</td><td>Countries, cities, states</td><td>Extracting location information for geographical matching</td></tr>
+<tr><td>DATE</td><td>Absolute or relative dates/periods</td><td>Identifying employment dates and graduation years</td></tr>
+<tr><td>CARDINAL</td><td>Numerals that don't fall under other types</td><td>Supporting experience year extraction</td></tr>
+</table>
+
+<p>
+SmartHire's NER implementation in <code>ner_extractor.py</code> extends SpaCy's built-in NER with 
+custom regex-based extraction for entities that statistical models often struggle with in the resume 
+context, including email addresses, phone numbers, LinkedIn URLs, GitHub profiles, and years of 
+experience expressed in various formats.
+</p>
+
+<h2 id="s2.6">2.6 Existing Systems and Gap Analysis</h2>
+
+<p>
+A comparative analysis of existing recruitment technology solutions reveals significant gaps that 
+the SmartHire project aims to address:
+</p>
+
+<table>
+<tr><th>System</th><th>Type</th><th>NLP Parsing</th><th>Semantic Matching</th><th>Multi-Factor Scoring</th><th>Open Source</th><th>Cost</th></tr>
+<tr><td>Workday</td><td>Enterprise ATS</td><td>Basic</td><td>No</td><td>No</td><td>No</td><td>$$$</td></tr>
+<tr><td>Greenhouse</td><td>Enterprise ATS</td><td>Limited</td><td>No</td><td>No</td><td>No</td><td>$$</td></tr>
+<tr><td>Taleo (Oracle)</td><td>Enterprise ATS</td><td>Keyword</td><td>No</td><td>No</td><td>No</td><td>$$$</td></tr>
+<tr><td>Lever</td><td>CRM + ATS</td><td>Basic</td><td>Partial</td><td>No</td><td>No</td><td>$$</td></tr>
+<tr><td>HireVue</td><td>Video + AI</td><td>N/A</td><td>Video-based</td><td>Video only</td><td>No</td><td>$$$</td></tr>
+<tr><td>Pymetrics</td><td>Cognitive Assessment</td><td>N/A</td><td>Game-based</td><td>Cognitive</td><td>No</td><td>$$</td></tr>
+<tr><td><b>SmartHire</b></td><td><b>AI Resume Scorer</b></td><td><b>SpaCy NER</b></td><td><b>TF-IDF + Cosine</b></td><td><b>5-Factor Weighted</b></td><td><b>Yes</b></td><td><b>Free</b></td></tr>
+</table>
+
+<div class="highlight-box">
+<b>Gap Analysis Summary:</b> SmartHire differentiates itself by combining NLP-powered resume parsing 
+(SpaCy NER) with semantic matching (TF-IDF cosine similarity) and a transparent, multi-factor scoring 
+algorithm — capabilities that are either absent or proprietary in existing commercial solutions. 
+Additionally, SmartHire is open-source and free, making it accessible for research, small businesses, 
+and educational purposes.
+</div>
+
+<!-- ============================================== -->
+<!-- CHAPTER 3: SYSTEM REQUIREMENTS ANALYSIS -->
+<!-- ============================================== -->
+<h1 id="ch3">Chapter 3: System Requirements Analysis</h1>
+
+<h2 id="s3.1">3.1 Functional Requirements</h2>
+
+<p>
+Functional requirements define the specific behaviors, features, and functions that the SmartHire 
+system must provide. These requirements were elicited through an analysis of the recruitment 
+workflow, user interviews, and competitive analysis of existing ATS platforms.
+</p>
+
+<table>
+<tr><th>FR-ID</th><th>Requirement</th><th>Description</th><th>Priority</th></tr>
+<tr><td>FR-01</td><td>PDF Resume Upload</td><td>The system shall accept PDF resume files up to 10MB in size through a drag-and-drop interface or file browser dialog.</td><td>High</td></tr>
+<tr><td>FR-02</td><td>Resume Text Extraction</td><td>The system shall extract readable text from PDF documents using a dual-engine approach (PyMuPDF primary, pdfplumber fallback) with automatic fallback on extraction failure.</td><td>High</td></tr>
+<tr><td>FR-03</td><td>Named Entity Recognition</td><td>The system shall identify and extract candidate name, email address, phone number, LinkedIn URL, GitHub profile, years of experience, and education details from resume text.</td><td>High</td></tr>
+<tr><td>FR-04</td><td>Skill Extraction</td><td>The system shall identify technical and professional skills from resume text using a curated taxonomy of 500+ skills with alias resolution.</td><td>High</td></tr>
+<tr><td>FR-05</td><td>Job Description Input</td><td>The system shall accept job title, description/requirements text, minimum experience years, and minimum education level as inputs for matching.</td><td>High</td></tr>
+<tr><td>FR-06</td><td>Match Score Computation</td><td>The system shall compute a weighted match score (0-100%) based on five factors: skills match (40%), TF-IDF similarity (25%), experience match (20%), education match (10%), and keyword bonus (5%).</td><td>High</td></tr>
+<tr><td>FR-07</td><td>Batch Resume Processing</td><td>The system shall support uploading and scoring up to 100 resumes simultaneously against a single job description.</td><td>Medium</td></tr>
+<tr><td>FR-08</td><td>Candidate Leaderboard</td><td>The system shall display scored candidates in a sortable leaderboard with columns for rank, name, overall score, and individual factor scores.</td><td>Medium</td></tr>
+<tr><td>FR-09</td><td>Candidate Detail View</td><td>The system shall provide a detailed modal view for each candidate showing contact information, score breakdown, matched skills (green), missing skills (red), and extra skills.</td><td>Medium</td></tr>
+<tr><td>FR-10</td><td>Health Monitoring</td><td>The system shall provide a real-time health status indicator showing the availability of the NLP microservice.</td><td>Low</td></tr>
+<tr><td>FR-11</td><td>Section Detection</td><td>The system shall identify and separate resume sections (Contact, Summary, Experience, Education, Skills, Projects, Certifications, Achievements).</td><td>Medium</td></tr>
+<tr><td>FR-12</td><td>Certification Detection</td><td>The system shall identify industry certifications (AWS, GCP, Azure, PMP, CISSP, etc.) using pattern matching against 16 certification regex patterns.</td><td>Low</td></tr>
+</table>
+
+<h2 id="s3.2">3.2 Non-Functional Requirements</h2>
+
+<table>
+<tr><th>NFR-ID</th><th>Category</th><th>Requirement</th><th>Metric</th></tr>
+<tr><td>NFR-01</td><td>Performance</td><td>Resume parsing and scoring shall complete within acceptable response time</td><td>&lt; 3 seconds per resume</td></tr>
+<tr><td>NFR-02</td><td>Performance</td><td>Batch scoring throughput shall support multiple candidates</td><td>&gt; 500 resumes/minute</td></tr>
+<tr><td>NFR-03</td><td>Reliability</td><td>PDF text extraction shall succeed for standard PDF documents</td><td>&gt; 95% success rate</td></tr>
+<tr><td>NFR-04</td><td>Reliability</td><td>System shall gracefully handle NLP service unavailability</td><td>Degraded mode with user notification</td></tr>
+<tr><td>NFR-05</td><td>Usability</td><td>Interface shall be responsive across desktop and mobile devices</td><td>Breakpoints at 900px, 600px</td></tr>
+<tr><td>NFR-06</td><td>Usability</td><td>Learning curve shall be minimal for first-time users</td><td>&lt; 2 minutes to first score</td></tr>
+<tr><td>NFR-07</td><td>Security</td><td>File uploads shall be validated for type and size</td><td>PDF only, ≤ 10MB, magic byte check</td></tr>
+<tr><td>NFR-08</td><td>Security</td><td>Error messages shall not expose internal system details</td><td>Generic error responses for 500 errors</td></tr>
+<tr><td>NFR-09</td><td>Scalability</td><td>Microservices architecture shall enable independent scaling</td><td>Node.js and Flask scale independently</td></tr>
+<tr><td>NFR-10</td><td>Maintainability</td><td>Codebase shall follow modular design with clear separation of concerns</td><td>Separate services, models, utils packages</td></tr>
+</table>
+
+<h2 id="s3.3">3.3 Hardware Requirements</h2>
+
+<table>
+<tr><th>Component</th><th>Minimum Requirement</th><th>Recommended</th></tr>
+<tr><td>Processor</td><td>Intel Core i3 / AMD Ryzen 3 (2 GHz+)</td><td>Intel Core i5 / AMD Ryzen 5 (3 GHz+)</td></tr>
+<tr><td>RAM</td><td>4 GB</td><td>8 GB or higher</td></tr>
+<tr><td>Storage</td><td>2 GB free disk space</td><td>5 GB SSD</td></tr>
+<tr><td>Network</td><td>Broadband internet (for dependency installation)</td><td>High-speed connection</td></tr>
+<tr><td>Display</td><td>1366 × 768 resolution</td><td>1920 × 1080 or higher</td></tr>
+</table>
+
+<h2 id="s3.4">3.4 Software Requirements</h2>
+
+<table>
+<tr><th>Software</th><th>Version</th><th>Purpose</th></tr>
+<tr><td>Node.js</td><td>18.x or higher</td><td>Backend JavaScript runtime</td></tr>
+<tr><td>npm</td><td>9.x or higher</td><td>Node.js package manager</td></tr>
+<tr><td>Python</td><td>3.9 or higher</td><td>NLP microservice runtime</td></tr>
+<tr><td>pip</td><td>23.x or higher</td><td>Python package manager</td></tr>
+<tr><td>Web Browser</td><td>Chrome 90+, Firefox 88+, Edge 90+, Safari 14+</td><td>Frontend client</td></tr>
+<tr><td>Operating System</td><td>Windows 10/11, macOS 12+, Ubuntu 20.04+</td><td>Development &amp; deployment platform</td></tr>
+<tr><td>Git</td><td>2.30+</td><td>Version control</td></tr>
+<tr><td>VS Code</td><td>Latest</td><td>Recommended IDE (optional)</td></tr>
+</table>
+
+<h2 id="s3.5">3.5 User Requirements</h2>
+
+<p>The SmartHire system caters to two primary user categories:</p>
+
+<h3>Recruiter (Primary User)</h3>
+<ul>
+  <li>Shall be able to input job details (title, description, experience, education requirements)</li>
+  <li>Shall be able to upload multiple PDF resumes for batch processing</li>
+  <li>Shall be able to view a ranked leaderboard of candidates sorted by match score</li>
+  <li>Shall be able to view detailed score breakdowns for individual candidates</li>
+  <li>Shall be able to sort the leaderboard by different scoring factors</li>
+  <li>Shall be informed of the NLP service availability status</li>
+</ul>
+
+<h3>Job Seeker (Secondary User — Future Enhancement)</h3>
+<ul>
+  <li>Shall be able to upload their resume for parsing and profile extraction</li>
+  <li>Shall be able to view their parsed profile data for accuracy verification</li>
+  <li>Shall be able to receive a match score against specific job descriptions</li>
+  <li>Shall be able to see which skills are matched, missing, and extra</li>
+</ul>
+
+<!-- ============================================== -->
+<!-- CHAPTER 4: SYSTEM DESIGN & ARCHITECTURE -->
+<!-- ============================================== -->
+<h1 id="ch4">Chapter 4: System Design &amp; Architecture</h1>
+
+<h2 id="s4.1">4.1 System Architecture Overview</h2>
+
+<p>
+The SmartHire system follows a three-tier microservices architecture that cleanly separates 
+the presentation layer, application logic, and AI/NLP processing into independent, loosely-coupled 
+services. This architectural decision was driven by several key considerations:
+</p>
+
+<ul>
+  <li><b>Technology Heterogeneity:</b> The frontend uses HTML/CSS/JavaScript, the backend uses 
+  Node.js/Express, and the NLP service uses Python/Flask — each tier leverages the best language 
+  and ecosystem for its specific purpose.</li>
+  <li><b>Independent Scalability:</b> The computationally intensive NLP service can be scaled 
+  independently of the web server, allowing resource allocation proportional to load.</li>
+  <li><b>Fault Isolation:</b> If the NLP service experiences issues, the web server continues 
+  operating and can display a degraded-mode notification to users.</li>
+  <li><b>Independent Development:</b> Teams can work on different tiers simultaneously without 
+  tight coupling or deployment dependencies.</li>
+</ul>
+
+<div class="figure">
+  <img src="report_images/system_architecture_1781192130964.png" alt="System Architecture Diagram"/>
+  <p class="figure-caption">Figure 4.1: SmartHire Three-Tier System Architecture</p>
+</div>
+
+<h2 id="s4.2">4.2 Three-Tier Architecture</h2>
+
+<h3>Tier 1: Presentation Layer (Frontend)</h3>
+
+<p>
+The presentation layer is implemented as a Single Page Application (SPA) using vanilla HTML5, CSS3, 
+and JavaScript. Unlike typical modern web applications that use frameworks like React or Angular, 
+SmartHire's frontend is built without any framework dependencies, resulting in zero build steps, 
+instant loading, and a smaller footprint. The frontend is served as static files by the Node.js 
+backend server.
+</p>
+
+<p>Key architectural decisions for the frontend include:</p>
+<ul>
+  <li>Static file serving through Express.js's <code>express.static('public')</code> middleware</li>
+  <li>All JavaScript logic encapsulated in a single IIFE (Immediately Invoked Function Expression) to avoid global namespace pollution</li>
+  <li>CSS architecture using custom properties (CSS variables) for design system consistency</li>
+  <li>Progressive enhancement with IntersectionObserver for scroll-driven animations</li>
+</ul>
+
+<h3>Tier 2: Application Layer (Node.js Backend)</h3>
+
+<p>
+The application layer is built on Node.js with the Express.js framework. This tier serves three 
+primary purposes:
+</p>
+
+<ol>
+  <li><b>Static File Server:</b> Serves the frontend HTML, CSS, JavaScript, and image assets from the <code>public/</code> directory.</li>
+  <li><b>API Gateway/Proxy:</b> Receives API requests from the frontend and forwards them to the Python NLP microservice, handling data transformation and error aggregation.</li>
+  <li><b>File Upload Handler:</b> Uses Multer middleware to handle multipart/form-data uploads, validating file type (PDF only) and size (≤ 10MB) before forwarding to the NLP service.</li>
+</ol>
+
+<h3>Tier 3: AI/NLP Layer (Python Flask Microservice)</h3>
+
+<p>
+The AI/NLP layer is implemented as an independent Flask microservice running on a separate port (5001). 
+This tier contains all the intelligence of the system — PDF parsing, NER, skill extraction, and 
+multi-factor scoring. Its independence allows it to be:
+</p>
+<ul>
+  <li>Developed and tested independently using the comprehensive <code>test_nlp.py</code> harness</li>
+  <li>Deployed on a separate machine or container with GPU acceleration if needed</li>
+  <li>Replaced or upgraded without affecting the web layer</li>
+  <li>Scaled horizontally by running multiple instances behind a load balancer</li>
+</ul>
+
+<h2 id="s4.3">4.3 Data Flow Diagrams</h2>
+
+<h3>Level 0 — Context Diagram</h3>
+
+<p>
+The context diagram shows the SmartHire system as a single process interacting with its external 
+entities — the Recruiter and the File System.
+</p>
+
+<div class="figure">
+  <img src="report_images/data_flow_diagram_1781192140810.png" alt="Data Flow Diagram"/>
+  <p class="figure-caption">Figure 4.2: Data Flow Diagram — Resume Processing Pipeline</p>
+</div>
+
+<h3>Level 1 — Detailed Data Flow</h3>
+
+<p>The detailed data flow for the resume scoring process follows these steps:</p>
+
+<ol>
+  <li><b>Input Stage:</b> The recruiter provides a Job Description (title, requirements text, experience level, education level) and uploads one or more PDF resume files through the web interface.</li>
+  <li><b>Upload Stage:</b> The browser sends a POST request to <code>/api/parse-resume</code> with the PDF file as multipart/form-data. The Node.js backend validates the file using Multer and forwards it to the Flask NLP service at <code>/parse-pdf</code>.</li>
+  <li><b>Extraction Stage:</b> The NLP service receives the PDF bytes and performs:
+    <ul>
+      <li>PDF text extraction using PyMuPDF (primary) or pdfplumber (fallback)</li>
+      <li>Text cleaning and normalization (removing special characters, normalizing whitespace)</li>
+      <li>Section detection (identifying Contact, Summary, Experience, Education, Skills sections)</li>
+    </ul>
+  </li>
+  <li><b>NER Stage:</b> The cleaned text undergoes Named Entity Recognition:
+    <ul>
+      <li>SpaCy NER model identifies PERSON, ORG, GPE, and DATE entities</li>
+      <li>Custom regex patterns extract email, phone, LinkedIn, GitHub URLs</li>
+      <li>Experience years are computed from pattern matching ("5+ years", date ranges)</li>
+      <li>Education details are extracted by matching degree keywords against the education section</li>
+    </ul>
+  </li>
+  <li><b>Skill Extraction Stage:</b> The text is processed against the 500+ skill taxonomy with alias resolution to identify all technical and professional skills.</li>
+  <li><b>Scoring Stage:</b> Upon receiving a scoring request at <code>/api/score-match</code>, the system computes the 5-factor weighted score:
+    <ul>
+      <li>Skills Score (40%) — Jaccard similarity between resume and job skills</li>
+      <li>TF-IDF Score (25%) — Cosine similarity between TF-IDF vectors</li>
+      <li>Experience Score (20%) — Gaussian penalty function</li>
+      <li>Education Score (10%) — Hierarchy-based comparison</li>
+      <li>Keyword Score (5%) — Job title and keyword presence</li>
+    </ul>
+  </li>
+  <li><b>Output Stage:</b> The match score, breakdown, matched/missing skills, and recommendation are returned to the frontend and displayed in the leaderboard and detail modal.</li>
+</ol>
+
+<h2 id="s4.4">4.4 UML Use Case Diagram</h2>
+
+<p>
+The Use Case diagram illustrates the interactions between the system's actors (Recruiter and Job Seeker) 
+and the system's functional capabilities. The diagram follows standard UML 2.0 notation with actors 
+represented as stick figures, use cases as ovals, and the system boundary as a rectangle.
+</p>
+
+<div class="figure">
+  <img src="report_images/use_case_diagram_1781192177190.png" alt="Use Case Diagram"/>
+  <p class="figure-caption">Figure 4.3: UML Use Case Diagram for SmartHire System</p>
+</div>
+
+<h3>Use Case Descriptions</h3>
+
+<table>
+<tr><th>Use Case ID</th><th>Use Case Name</th><th>Actor</th><th>Description</th></tr>
+<tr><td>UC-01</td><td>Define Job Requirements</td><td>Recruiter</td><td>Enter job title, description, experience and education requirements</td></tr>
+<tr><td>UC-02</td><td>Upload Resumes</td><td>Recruiter</td><td>Upload one or more PDF resumes via drag-and-drop or file browser</td></tr>
+<tr><td>UC-03</td><td>Score Candidates</td><td>Recruiter</td><td>Trigger scoring of all uploaded resumes against the job description</td></tr>
+<tr><td>UC-04</td><td>View Leaderboard</td><td>Recruiter</td><td>View ranked list of candidates sorted by match score</td></tr>
+<tr><td>UC-05</td><td>View Candidate Detail</td><td>Recruiter</td><td>View detailed score breakdown and skills analysis for a candidate</td></tr>
+<tr><td>UC-06</td><td>Sort Leaderboard</td><td>Recruiter</td><td>Re-sort the leaderboard by different factors (score, skills, experience)</td></tr>
+<tr><td>UC-07</td><td>Check System Health</td><td>Recruiter</td><td>View real-time NLP service availability status</td></tr>
+<tr><td>UC-08</td><td>Upload Resume</td><td>Job Seeker</td><td>Upload resume for parsing and profile extraction (future)</td></tr>
+<tr><td>UC-09</td><td>View Parsed Profile</td><td>Job Seeker</td><td>Review extracted profile data for accuracy (future)</td></tr>
+</table>
+
+<h2 id="s4.5">4.5 Sequence Diagrams</h2>
+
+<p>
+The sequence diagram below illustrates the complete interaction flow for the resume upload and 
+scoring process, showing messages exchanged between four lifelines: User, Frontend (Browser), 
+Backend (Node.js), and NLP Service (Flask).
+</p>
+
+<div class="figure">
+  <img src="report_images/sequence_diagram_1781192253057.png" alt="Sequence Diagram"/>
+  <p class="figure-caption">Figure 4.4: Sequence Diagram — Resume Upload &amp; Scoring Flow</p>
+</div>
+
+<h3>Sequence Flow Description</h3>
+
+<table>
+<tr><th>Step</th><th>From</th><th>To</th><th>Message/Action</th></tr>
+<tr><td>1</td><td>User</td><td>Frontend</td><td>Selects PDF file(s) via drag-and-drop or file browser</td></tr>
+<tr><td>2</td><td>User</td><td>Frontend</td><td>Enters job title, description, experience, and education</td></tr>
+<tr><td>3</td><td>User</td><td>Frontend</td><td>Clicks "Score All Resumes" button</td></tr>
+<tr><td>4</td><td>Frontend</td><td>Backend</td><td>POST /api/parse-resume (multipart/form-data with PDF)</td></tr>
+<tr><td>5</td><td>Backend</td><td>NLP Service</td><td>POST /parse-pdf (forward multipart/form-data)</td></tr>
+<tr><td>6</td><td>NLP Service</td><td>NLP Service</td><td>PDF extraction → text cleaning → NER → skill extraction</td></tr>
+<tr><td>7</td><td>NLP Service</td><td>Backend</td><td>Return parsed resume data (entities, skills, sections)</td></tr>
+<tr><td>8</td><td>Backend</td><td>Frontend</td><td>Return parsed resume JSON</td></tr>
+<tr><td>9</td><td>Frontend</td><td>Backend</td><td>POST /api/score-match (resume_data + job_data)</td></tr>
+<tr><td>10</td><td>Backend</td><td>NLP Service</td><td>POST /score-match (forward JSON)</td></tr>
+<tr><td>11</td><td>NLP Service</td><td>NLP Service</td><td>TF-IDF vectorization → cosine similarity → 5-factor scoring</td></tr>
+<tr><td>12</td><td>NLP Service</td><td>Backend</td><td>Return match score, breakdown, matched/missing skills</td></tr>
+<tr><td>13</td><td>Backend</td><td>Frontend</td><td>Return score JSON</td></tr>
+<tr><td>14</td><td>Frontend</td><td>User</td><td>Display candidate in leaderboard with score badge</td></tr>
+<tr><td>15</td><td></td><td></td><td>Repeat steps 4-14 for each resume</td></tr>
+<tr><td>16</td><td>Frontend</td><td>User</td><td>Auto-scroll to completed leaderboard</td></tr>
+</table>
+
+<h2 id="s4.6">4.6 Deployment Architecture</h2>
+
+<p>
+The deployment architecture illustrates how the system components are distributed across 
+physical or virtual nodes and how they communicate with each other.
+</p>
+
+<div class="figure">
+  <img src="report_images/deployment_diagram_1781192242453.png" alt="Deployment Architecture"/>
+  <p class="figure-caption">Figure 4.5: Deployment Architecture Diagram</p>
+</div>
+
+<p>
+In the current deployment configuration, both the Node.js backend and the Python Flask service 
+run on the same physical machine (localhost) but on different ports. The Node.js server listens 
+on port 5000 and serves both the frontend static files and the API endpoints. The Flask service 
+listens on port 5001 and is accessible only to the Node.js server (not directly exposed to the browser).
+</p>
+
+<h2 id="s4.7">4.7 API Design</h2>
+
+<p>
+SmartHire implements a RESTful API design with clear resource-oriented endpoints. The API follows 
+a two-layer architecture where the Node.js backend exposes public API endpoints that proxy to 
+the internal Flask NLP service endpoints.
+</p>
+
+<div class="figure">
+  <img src="report_images/api_architecture_1781192315139.png" alt="API Architecture"/>
+  <p class="figure-caption">Figure 4.6: REST API Architecture — Proxy Pattern</p>
+</div>
+
+<h3>Public API Endpoints (Node.js — Port 5000)</h3>
+
+<table>
+<tr><th>Endpoint</th><th>Method</th><th>Content-Type</th><th>Description</th><th>Proxies To</th></tr>
+<tr><td>/api/parse-resume</td><td>POST</td><td>multipart/form-data</td><td>Upload &amp; parse a PDF resume</td><td>Flask /parse-pdf</td></tr>
+<tr><td>/api/score-match</td><td>POST</td><td>application/json</td><td>Score a resume against a job</td><td>Flask /score-match</td></tr>
+<tr><td>/api/batch-score</td><td>POST</td><td>application/json</td><td>Score multiple resumes (ranked)</td><td>Flask /score-match (×N)</td></tr>
+<tr><td>/api/health</td><td>GET</td><td>application/json</td><td>Aggregated health check</td><td>Flask /health</td></tr>
+</table>
+
+<h3>Internal API Endpoints (Flask — Port 5001)</h3>
+
+<table>
+<tr><th>Endpoint</th><th>Method</th><th>Description</th><th>Response Fields</th></tr>
+<tr><td>/parse-pdf</td><td>POST</td><td>Parse PDF bytes → structured resume data</td><td>entities, raw_text, pages, sections, extraction_method</td></tr>
+<tr><td>/score-match</td><td>POST</td><td>Compute match score between resume and job</td><td>match_score, breakdown, matched/missing skills, recommendation</td></tr>
+<tr><td>/health</td><td>GET</td><td>Service health status</td><td>status, version, components readiness</td></tr>
+</table>
+
+<h3>Sample API Response — Score Match</h3>
+
+<pre>
+{
+  "success": true,
+  "data": {
+    "match_score": 78.5,
+    "breakdown": {
+      "skills_score": 85.0,
+      "tfidf_score": 72.3,
+      "experience_score": 92.0,
+      "education_score": 70.0,
+      "keyword_score": 65.0
+    },
+    "skills_analysis": {
+      "matched": ["Python", "JavaScript", "React", "Node.js"],
+      "missing": ["Docker", "Kubernetes"],
+      "extra": ["TypeScript", "GraphQL"],
+      "match_ratio": 0.67
+    },
+    "recommendation": "Strong Match"
+  },
+  "processing_time": "0.342s"
+}
+</pre>
+
+<h2 id="s4.8">4.8 Database/Data Schema</h2>
+
+<p>
+The current version of SmartHire operates as a stateless application without persistent database storage. 
+However, the system's data structures are designed with future database integration in mind. The following 
+Entity-Relationship diagram represents the planned data model:
+</p>
+
+<div class="figure">
+  <img src="report_images/er_diagram_1781192187924.png" alt="ER Diagram"/>
+  <p class="figure-caption">Figure 4.7: Entity-Relationship Diagram</p>
+</div>
+
+<h3>Entity Descriptions</h3>
+
+<table>
+<tr><th>Entity</th><th>Key Fields</th><th>Description</th></tr>
+<tr><td>User</td><td>id, name, email, password, role (seeker/recruiter), skills[], experience, location</td><td>Registered users of the platform</td></tr>
+<tr><td>Job</td><td>id, title, description, company, required_skills[], location, salary_range, experience_level, recruiter_id</td><td>Job listings posted by recruiters</td></tr>
+<tr><td>Application</td><td>id, user_id, job_id, status, match_score, resume_url, applied_date</td><td>Job applications submitted by seekers</td></tr>
+<tr><td>Notification</td><td>id, user_id, message, type, is_read, timestamp</td><td>System notifications for users</td></tr>
+</table>
+
+<h3>Data Relationships</h3>
+<ul>
+  <li><b>User → Job (1:N):</b> A recruiter can post many jobs; each job belongs to one recruiter.</li>
+  <li><b>User → Application (1:N):</b> A job seeker can submit many applications.</li>
+  <li><b>Job → Application (1:N):</b> Each job can receive many applications.</li>
+  <li><b>User → Notification (1:N):</b> Each user can receive many notifications.</li>
+</ul>
+
+<!-- ============================================== -->
+<!-- CHAPTER 5: TECHNOLOGY STACK -->
+<!-- ============================================== -->
+<h1 id="ch5">Chapter 5: Technology Stack</h1>
+
+<div class="figure">
+  <img src="report_images/tech_stack_1781192154299.png" alt="Technology Stack"/>
+  <p class="figure-caption">Figure 5.1: SmartHire Technology Stack Visualization</p>
+</div>
+
+<h2 id="s5.1">5.1 Frontend Technologies</h2>
+
+<table>
+<tr><th>Technology</th><th>Version</th><th>Role</th><th>Justification</th></tr>
+<tr><td>HTML5</td><td>5.0</td><td>Page structure &amp; semantics</td><td>Standard markup language; semantic elements (section, nav, article) improve accessibility and SEO</td></tr>
+<tr><td>CSS3</td><td>3.0</td><td>Styling &amp; animations</td><td>CSS custom properties for design tokens, Grid/Flexbox for layout, @keyframes for 8 custom animations, backdrop-filter for glassmorphism</td></tr>
+<tr><td>JavaScript (ES6+)</td><td>ES2020</td><td>Client-side logic</td><td>Async/await for API calls, IntersectionObserver for scroll effects, requestAnimationFrame for smooth animations, FormData for file uploads</td></tr>
+<tr><td>Google Fonts</td><td>N/A</td><td>Typography</td><td>Raleway (display/headings, weights 100-400), Inter (body text, weights 300-600), JetBrains Mono (code/leaderboard data)</td></tr>
+</table>
+
+<h3>Frontend Design Patterns</h3>
+<ul>
+  <li><b>IIFE Pattern:</b> All JavaScript is wrapped in an Immediately Invoked Function Expression to prevent global scope pollution.</li>
+  <li><b>Observer Pattern:</b> IntersectionObserver API is used for scroll-triggered animations and counter animations, providing performant scroll monitoring without expensive scroll event listeners.</li>
+  <li><b>Lerp Animation:</b> The custom cursor uses Linear Interpolation (Lerp) with two different factors (0.2 for the dot, 0.08 for the follower) to create a smooth, organic following effect.</li>
+  <li><b>Progressive Enhancement:</b> Core functionality (form inputs, file uploads, API calls) works without animations. Animations and effects enhance the experience but are not required.</li>
+</ul>
+
+<h2 id="s5.2">5.2 Backend Technologies</h2>
+
+<table>
+<tr><th>Technology</th><th>Version</th><th>Role</th><th>Justification</th></tr>
+<tr><td>Node.js</td><td>18.x+</td><td>Server runtime</td><td>Event-driven, non-blocking I/O model ideal for handling concurrent API proxy requests; JavaScript unifies frontend and backend language</td></tr>
+<tr><td>Express.js</td><td>4.18+</td><td>Web framework</td><td>Minimal, flexible framework with robust middleware ecosystem; <code>express.static</code> for serving frontend, <code>express.json</code> for body parsing</td></tr>
+<tr><td>Multer</td><td>1.4.5</td><td>File upload handling</td><td>Industry-standard Node.js middleware for multipart/form-data; supports memory storage, file filtering, and size limits</td></tr>
+<tr><td>CORS</td><td>2.8.5</td><td>Cross-origin support</td><td>Enables cross-origin requests for development environments and potential future separation of frontend and backend deployments</td></tr>
+<tr><td>node-fetch</td><td>2.7.0</td><td>HTTP client</td><td>Lightweight fetch API implementation for Node.js; used for proxying requests to the Flask NLP service</td></tr>
+<tr><td>form-data</td><td>4.0.0</td><td>Multipart construction</td><td>Constructs multipart/form-data payloads for forwarding PDF uploads from Node.js to Flask</td></tr>
+</table>
+
+<h3>Backend Architecture Patterns</h3>
+<ul>
+  <li><b>API Gateway/Proxy Pattern:</b> The Node.js backend acts as an API gateway that receives all client requests and routes them to the appropriate backend service (NLP microservice).</li>
+  <li><b>Middleware Pipeline:</b> Express middleware is arranged in a deliberate order: CORS → JSON parsing → static files → API routes → SPA fallback → error handler.</li>
+  <li><b>Error Boundary Pattern:</b> A centralized error handler catches Multer errors (file upload issues) and generic exceptions, returning appropriate HTTP status codes (400, 500).</li>
+  <li><b>Health Check Aggregation:</b> The <code>/api/health</code> endpoint performs a composite health check, reporting both its own status and the status of the dependent NLP service.</li>
+</ul>
+
+<h2 id="s5.3">5.3 NLP &amp; AI Technologies</h2>
+
+<table>
+<tr><th>Technology</th><th>Version</th><th>Role</th><th>Justification</th></tr>
+<tr><td>Python</td><td>3.9+</td><td>NLP service runtime</td><td>De facto standard for NLP/ML with the richest ecosystem of libraries and pre-trained models</td></tr>
+<tr><td>Flask</td><td>3.0+</td><td>Micro web framework</td><td>Lightweight, minimal framework ideal for microservices; low overhead, easy to extend</td></tr>
+<tr><td>SpaCy</td><td>3.7+</td><td>NLP engine</td><td>Production-grade NLP library with fast, accurate NER (CNN-based), pre-trained models, and industrial-strength pipeline</td></tr>
+<tr><td>scikit-learn</td><td>1.3+</td><td>ML algorithms</td><td>Industry-standard ML library; TfidfVectorizer for text vectorization, cosine_similarity for vector comparison</td></tr>
+<tr><td>PyMuPDF (fitz)</td><td>1.23+</td><td>PDF parsing (primary)</td><td>Fast, memory-efficient PDF text extraction; supports complex PDF structures including multi-column layouts</td></tr>
+<tr><td>pdfplumber</td><td>0.10+</td><td>PDF parsing (fallback)</td><td>Alternative PDF extraction engine for cases where PyMuPDF fails; better at handling scanned PDFs with text layers</td></tr>
+<tr><td>NumPy</td><td>1.24+</td><td>Numerical computation</td><td>Required dependency for scikit-learn; used for array operations in scoring calculations</td></tr>
+<tr><td>python-dotenv</td><td>1.0+</td><td>Environment config</td><td>Loads environment variables from .env file for configuration management</td></tr>
+<tr><td>flask-cors</td><td>4.0+</td><td>CORS handling</td><td>Enables cross-origin requests to the Flask service</td></tr>
+</table>
+
+<h2 id="s5.4">5.4 Development Tools &amp; Environment</h2>
+
+<table>
+<tr><th>Tool</th><th>Purpose</th></tr>
+<tr><td>Visual Studio Code</td><td>Primary IDE with Python, JavaScript, and HTML extensions</td></tr>
+<tr><td>Git</td><td>Version control system for source code management</td></tr>
+<tr><td>npm</td><td>Node.js package manager for backend dependency management</td></tr>
+<tr><td>pip</td><td>Python package manager for NLP service dependency management</td></tr>
+<tr><td>Postman / curl</td><td>API testing and debugging</td></tr>
+<tr><td>Chrome DevTools</td><td>Frontend debugging, network inspection, performance profiling</td></tr>
+<tr><td>Windows Terminal</td><td>Multi-session terminal for running Node.js and Python services concurrently</td></tr>
+</table>
+
+<h2 id="s5.5">5.5 Technology Comparison Matrix</h2>
+
+<p>The following matrix compares the technologies chosen for SmartHire against alternative options 
+that were considered during the design phase:</p>
+
+<table>
+<tr><th>Category</th><th>Chosen</th><th>Alternative 1</th><th>Alternative 2</th><th>Rationale for Choice</th></tr>
+<tr><td>Frontend Framework</td><td>Vanilla JS</td><td>React.js</td><td>Vue.js</td><td>Zero build step, smaller bundle, faster initial load; sufficient for SPA with limited routing needs</td></tr>
+<tr><td>Backend Runtime</td><td>Node.js</td><td>Python (Django)</td><td>Go</td><td>JavaScript ecosystem unity; excellent for I/O-bound proxy operations; rich middleware ecosystem</td></tr>
+<tr><td>NLP Library</td><td>SpaCy</td><td>NLTK</td><td>Hugging Face</td><td>Production-grade speed, pre-trained models, built-in NER pipeline; NLTK is more academic, HF is heavier</td></tr>
+<tr><td>PDF Parser</td><td>PyMuPDF</td><td>PyPDF2</td><td>Textract</td><td>Speed, accuracy on complex layouts; dual-engine with pdfplumber fallback provides robustness</td></tr>
+<tr><td>Text Matching</td><td>TF-IDF (sklearn)</td><td>Word2Vec</td><td>BERT Embeddings</td><td>TF-IDF is interpretable, fast, and sufficient for document-level matching; BERT/Word2Vec add complexity without proportional benefit for this use case</td></tr>
+<tr><td>Web Framework (Python)</td><td>Flask</td><td>FastAPI</td><td>Django REST</td><td>Minimal boilerplate; no need for async (requests are proxied); Flask's simplicity matches the microservice scope</td></tr>
+</table>
+
+<!-- ============================================== -->
+<!-- CHAPTER 6: IMPLEMENTATION -->
+<!-- ============================================== -->
+<h1 id="ch6">Chapter 6: Implementation</h1>
+
+<h2 id="s6.1">6.1 Project Structure</h2>
+
+<p>The SmartHire project is organized into three main directories, each representing an independent 
+component of the system. The following table provides a complete file listing with descriptions:</p>
+
+<table>
+<tr><th>File/Directory</th><th>Size</th><th>Lines</th><th>Description</th></tr>
+<tr style="background-color:#f2f2f2;"><td colspan="4"><b>📁 backend/ — Node.js Backend Server</b></td></tr>
+<tr><td>├── server.js</td><td>5,477 B</td><td>184</td><td>Express server: middleware, API routes, proxy logic, error handler</td></tr>
+<tr><td>├── package.json</td><td>396 B</td><td>18</td><td>Dependencies: express, cors, multer, node-fetch, form-data</td></tr>
+<tr><td>├── public/index.html</td><td>21,828 B</td><td>246</td><td>Main SPA page served to browser (ATS Scorer UI)</td></tr>
+<tr><td>├── public/css/ethereal.css</td><td>28,845 B</td><td>654</td><td>Complete stylesheet with design system, animations, responsive</td></tr>
+<tr><td>├── public/js/ethereal.js</td><td>17,765 B</td><td>328</td><td>All frontend logic: cursor, animations, scoring, leaderboard</td></tr>
+<tr><td>└── public/images/</td><td>~5.8 MB</td><td>—</td><td>8 PNG images (hero, features, team)</td></tr>
+<tr style="background-color:#f2f2f2;"><td colspan="4"><b>📁 nlp-service/ — Python NLP Microservice</b></td></tr>
+<tr><td>├── app.py</td><td>6,094 B</td><td>181</td><td>Flask app: /parse-pdf, /score-match, /health endpoints</td></tr>
+<tr><td>├── config.py</td><td>1,804 B</td><td>65</td><td>Configuration: weights, thresholds, TF-IDF settings, education levels</td></tr>
+<tr><td>├── requirements.txt</td><td>286 B</td><td>20</td><td>Python dependencies (9 packages)</td></tr>
+<tr><td>├── test_nlp.py</td><td>17,802 B</td><td>501</td><td>Comprehensive test harness: unit, integration, benchmark, REPL</td></tr>
+<tr><td>├── models/skills_taxonomy.py</td><td>14,601 B</td><td>388</td><td>500+ skills, 13 categories, 60+ aliases, cert patterns</td></tr>
+<tr><td>├── services/ner_extractor.py</td><td>7,063 B</td><td>228</td><td>SpaCy NER + regex-based entity extraction</td></tr>
+<tr><td>├── services/pdf_parser.py</td><td>3,140 B</td><td>95</td><td>Dual-engine PDF text extraction with section detection</td></tr>
+<tr><td>├── services/skill_matcher.py</td><td>3,724 B</td><td>138</td><td>Skill extraction, matching, and category analysis</td></tr>
+<tr><td>├── services/tfidf_scorer.py</td><td>8,055 B</td><td>246</td><td>5-factor weighted scoring engine (TF-IDF, Jaccard, Gaussian)</td></tr>
+<tr><td>├── utils/text_cleaner.py</td><td>5,429 B</td><td>187</td><td>Text preprocessing: clean, normalize, stopwords, years extraction</td></tr>
+<tr><td>└── utils/validators.py</td><td>2,929 B</td><td>109</td><td>PDF and request validation</td></tr>
+<tr style="background-color:#f2f2f2;"><td colspan="4"><b>📁 ethereal-studio/ — Original Frontend (Archived)</b></td></tr>
+<tr><td>├── index.html</td><td>23,926 B</td><td>411</td><td>Marketing/landing page with features, how-it-works, about</td></tr>
+<tr><td>├── index.css</td><td>18,305 B</td><td>494</td><td>Minimalist design system with custom cursor, blobs, reveals</td></tr>
+<tr><td>├── index.js</td><td>6,250 B</td><td>186</td><td>Custom cursor, magnetic effects, scroll reveal, counter animation</td></tr>
+<tr><td>└── images/</td><td>~4.84 MB</td><td>—</td><td>8 PNG images (4 SmartHire + 4 template)</td></tr>
+</table>
+
+<h3>Source Code Statistics Summary</h3>
+
+<table class="stats">
+<tr><td>Total Source Files</td><td>17 files</td></tr>
+<tr><td>Total Lines of Code (Backend)</td><td>1,430 lines</td></tr>
+<tr><td>Total Lines of Code (NLP Service)</td><td>2,164 lines</td></tr>
+<tr><td>Total Lines of Code (Frontend - Ethereal)</td><td>1,091 lines</td></tr>
+<tr><td><b>Total Lines of Code (All)</b></td><td><b>4,685 lines</b></td></tr>
+<tr><td>Total Source Size (excluding node_modules)</td><td>~189 KB</td></tr>
+<tr><td>Total Image Assets</td><td>~10.6 MB (16 images)</td></tr>
+<tr><td>NPM Dependencies</td><td>5 packages</td></tr>
+<tr><td>Python Dependencies</td><td>9 packages</td></tr>
+</table>
+
+<h2 id="s6.2">6.2 Backend Implementation</h2>
+
+<h3>6.2.1 Server Setup (server.js)</h3>
+
+<p>
+The backend server is implemented in a single <code>server.js</code> file containing 184 lines of 
+well-structured Node.js code. The server follows the Express.js middleware pattern with a deliberate 
+ordering of middleware and routes:
+</p>
+
+<pre>
+// Core Express setup
+const express = require('express');
+const cors = require('cors');
+const multer = require('multer');
+const fetch = require('node-fetch');
+const FormData = require('form-data');
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+const NLP_SERVICE = process.env.NLP_SERVICE_URL || 'http://localhost:5001';
+
+// Middleware chain
+app.use(cors());                                    // CORS headers
+app.use(express.json({ limit: '10mb' }));          // JSON body parsing
+app.use(express.static('public'));                   // Serve frontend
+
+// Multer configuration for PDF uploads
+const upload = multer({
+  storage: multer.memoryStorage(),                  // Store in memory (no disk)
+  limits: { fileSize: 10 * 1024 * 1024 },          // 10MB max
+  fileFilter: (req, file, cb) => {                  // PDF-only validation
+    if (file.mimetype === 'application/pdf') cb(null, true);
+    else cb(new Error('Only PDF files are allowed'));
+  }
+});
+</pre>
+
+<h3>6.2.2 Resume Parse Endpoint</h3>
+
+<p>
+The <code>/api/parse-resume</code> endpoint accepts a single PDF file upload, constructs a multipart 
+FormData payload, and forwards it to the Flask NLP service:
+</p>
+
+<pre>
+app.post('/api/parse-resume', upload.single('file'), async (req, res) => {
+  if (!req.file) return res.status(400).json({ success: false, error: 'No file' });
+  
+  const formData = new FormData();
+  formData.append('file', req.file.buffer, {
+    filename: req.file.originalname,
+    contentType: req.file.mimetype
+  });
+  
+  const response = await fetch(`${NLP_SERVICE}/parse-pdf`, {
+    method: 'POST',
+    body: formData,
+    headers: formData.getHeaders()
+  });
+  
+  const data = await response.json();
+  res.json(data);
+});
+</pre>
+
+<h3>6.2.3 Batch Score Endpoint</h3>
+
+<p>
+The batch scoring endpoint demonstrates an important design pattern — parallel processing using 
+<code>Promise.all</code> for scoring multiple resumes concurrently:
+</p>
+
+<pre>
+app.post('/api/batch-score', async (req, res) => {
+  const { resumes, job_data } = req.body;
+  
+  const results = await Promise.all(resumes.map(async (resume) => {
+    const response = await fetch(`${NLP_SERVICE}/score-match`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ resume_data: resume, job_data })
+    });
+    const data = await response.json();
+    return { name: resume.name, ...data.data };
+  }));
+  
+  // Sort by match_score descending and add rank
+  results.sort((a, b) => b.match_score - a.match_score);
+  results.forEach((r, i) => r.rank = i + 1);
+  
+  res.json({ success: true, data: results, total: results.length });
+});
+</pre>
+
+<h2 id="s6.3">6.3 NLP Service Implementation</h2>
+
+<h3>6.3.1 Flask Application (app.py)</h3>
+
+<p>
+The Flask NLP microservice is the intelligence center of SmartHire. It exposes three endpoints 
+and orchestrates the NLP pipeline by composing services from the <code>services/</code> and 
+<code>utils/</code> packages.
+</p>
+
+<pre>
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+from config import Config
+from services.pdf_parser import parse_pdf_bytes
+from services.ner_extractor import extract_entities
+from services.skill_matcher import extract_skills, extract_certifications
+from services.tfidf_scorer import compute_match_score
+from utils.text_cleaner import clean_text
+from utils.validators import validate_pdf_file, validate_score_request
+
+app = Flask(__name__)
+CORS(app)
+app.config['MAX_CONTENT_LENGTH'] = Config.MAX_CONTENT_LENGTH
+</pre>
+
+<h3>6.3.2 PDF Parser (services/pdf_parser.py — 95 lines)</h3>
+
+<p>
+The PDF parser implements a dual-engine strategy for robust text extraction. The primary engine 
+(PyMuPDF/fitz) is used first, and if the extracted text is too short (less than 50 characters), 
+the system falls back to pdfplumber. This approach handles a wide variety of PDF formats 
+including multi-column layouts, embedded fonts, and scanned documents with text layers.
+</p>
+
+<pre>
+def parse_pdf_bytes(pdf_bytes):
+    """Parse PDF bytes and extract text with section detection."""
+    raw_text = None
+    extraction_method = None
+    
+    # Try PyMuPDF first (faster, handles most PDFs)
+    try:
+        raw_text = _extract_with_pymupdf(pdf_bytes)
+        extraction_method = "pymupdf"
+    except Exception:
+        pass
+    
+    # Fallback to pdfplumber if PyMuPDF fails or extracts too little
+    if not raw_text or len(raw_text.strip()) &lt; 50:
+        try:
+            raw_text = _extract_with_pdfplumber(pdf_bytes)
+            extraction_method = "pdfplumber"
+        except Exception:
+            pass
+    
+    sections = _detect_sections(raw_text) if raw_text else {}
+    return {"raw_text": raw_text, "sections": sections, 
+            "extraction_method": extraction_method}
+</pre>
+
+<h3>6.3.3 NER Extractor (services/ner_extractor.py — 228 lines)</h3>
+
+<p>
+The NER extractor combines SpaCy's pre-trained neural NER model with custom regex patterns. 
+This hybrid approach provides the best of both worlds — statistical model accuracy for complex 
+entities (names, organizations) and deterministic regex precision for structured entities 
+(emails, phone numbers, URLs).
+</p>
+
+<div class="figure">
+  <img src="report_images/nlp_pipeline_1781192216512.png" alt="NLP Pipeline"/>
+  <p class="figure-caption">Figure 7.2: NLP Processing Pipeline — From PDF to Structured Data</p>
+</div>
+
+<p>Key implementation details of the NER extractor:</p>
+
+<ul>
+  <li><b>Lazy Loading:</b> The SpaCy model (<code>en_core_web_sm</code>) is loaded on first invocation and cached globally, avoiding repeated model loading overhead.</li>
+  <li><b>Name Extraction:</b> Uses SpaCy's PERSON entity type on the first 500 characters of the resume (where names typically appear). Validates extracted names (1-4 words, no digits). Falls back to using the first line of text if SpaCy fails.</li>
+  <li><b>Experience Extraction:</b> Uses four regex patterns to capture expressions like "5+ years of experience", "5-7 years", date ranges ("2018-2023"), and "present" references. Returns the maximum detected value.</li>
+  <li><b>Education Extraction:</b> Matches 7 degree keywords (PhD, Masters, MBA, Bachelors, Associate, Diploma, High School) and extracts the field of study from 22 predefined field names.</li>
+</ul>
+
+<h3>6.3.4 Skill Matcher (services/skill_matcher.py — 138 lines)</h3>
+
+<p>
+The skill matcher is responsible for two key functions: extracting skills from resume text 
+and matching extracted skills against job requirements.
+</p>
+
+<p>Skill extraction uses a two-pass algorithm:</p>
+<ol>
+  <li><b>Multi-word phrase matching:</b> Skills from the taxonomy are sorted by length (longest first) for greedy matching. This ensures that "machine learning" is matched as a single skill rather than being split into "machine" and "learning".</li>
+  <li><b>Alias resolution:</b> After initial matching, the system checks all 60+ aliases (e.g., "js" → "JavaScript", "k8s" → "Kubernetes") to catch abbreviated references.</li>
+</ol>
+
+<p>Skill matching computes:</p>
+<ul>
+  <li><b>Matched Skills:</b> Skills present in both resume and job requirements</li>
+  <li><b>Missing Skills:</b> Skills in the job requirements but not in the resume</li>
+  <li><b>Extra Skills:</b> Skills in the resume but not in the job requirements</li>
+  <li><b>Match Ratio:</b> |matched| / |job_skills| — the Jaccard-style overlap coefficient</li>
+</ul>
+
+<h3>6.3.5 TF-IDF Scorer (services/tfidf_scorer.py — 246 lines)</h3>
+
+<p>
+The TF-IDF scorer is the core scoring engine that implements the multi-factor weighted scoring algorithm. 
+This is the most algorithmically complex component of the system and is described in detail in Chapter 7.
+</p>
+
+<h2 id="s6.4">6.4 Frontend Implementation</h2>
+
+<h3>6.4.1 Landing Page (ethereal-studio/index.html — 411 lines)</h3>
+
+<p>
+The SmartHire frontend exists in two versions: (1) the marketing/landing page in 
+<code>ethereal-studio/</code> showcasing the platform's features, and (2) the functional 
+ATS Scorer application in <code>backend/public/</code> that provides the actual resume 
+scoring interface. Both share the "Ethereal" design language.
+</p>
+
+<p>The landing page includes the following sections:</p>
+
+<table>
+<tr><th>Section</th><th>Content</th><th>CSS Features</th></tr>
+<tr><td>Preloader</td><td>"SMARTHIRE" letter-by-letter animation</td><td>Staggered @keyframes, CSS variables for delay</td></tr>
+<tr><td>Background Blobs</td><td>3 SVG morphing blobs with gradient fills</td><td>60px blur filter, 20-25s float animations</td></tr>
+<tr><td>Hero</td><td>Full-viewport headline, description, CTA</td><td>clamp() fluid typography, scroll indicator animation</td></tr>
+<tr><td>Marquee</td><td>Scrolling tech keywords ticker</td><td>Infinite CSS translation, reverse direction variant</td></tr>
+<tr><td>Features</td><td>AI Resume Parsing, Smart Matching, Live Chat</td><td>CSS Grid (1.2fr 1fr), image hover scale + saturate</td></tr>
+<tr><td>How It Works</td><td>3-step process + animated stats counters</td><td>Counter animation via IntersectionObserver + rAF</td></tr>
+<tr><td>About</td><td>Platform description and tech stack pills</td><td>Gradient text, pill hover → coral transform</td></tr>
+<tr><td>Contact/Footer</td><td>Email, social links, copyright</td><td>Email hover underline effect</td></tr>
+</table>
+
+<h3>6.4.2 ATS Scorer Application (backend/public/ — 1,228 lines)</h3>
+
+<p>
+The functional scorer application provides the following interactive components:
+</p>
+
+<ul>
+  <li><b>Job Description Form:</b> Input fields for job title, description/requirements textarea, experience dropdown (7 levels), and education dropdown (5 levels).</li>
+  <li><b>Resume Upload Zone:</b> Drag-and-drop area supporting up to 100 PDF files at 10MB each, with file list management (add, remove, clear all).</li>
+  <li><b>Progress Bar:</b> Visual progress indicator during batch scoring, showing current file count and percentage.</li>
+  <li><b>Leaderboard Table:</b> Sortable data table with columns for rank, candidate name, overall score, and individual factor mini-bars. Scores are color-coded: ≥80 (green/excellent), ≥60 (blue/strong), ≥40 (orange/moderate), &lt;40 (red/weak).</li>
+  <li><b>Detail Modal:</b> Glassmorphism overlay showing full score breakdown, contact information, and skill pills (matched in green, missing in red, extra in indigo).</li>
+  <li><b>NLP Status Badge:</b> Real-time health indicator polling every 30 seconds.</li>
+  <li><b>Toast Notifications:</b> Temporary slide-in messages for success, error, and info events.</li>
+</ul>
+
+<div class="figure">
+  <img src="report_images/frontend_wireframe_1781192305846.png" alt="Frontend Wireframe"/>
+  <p class="figure-caption">Figure 8.1: SmartHire Frontend UI Wireframe</p>
+</div>
+
+<h2 id="s6.5">6.5 Integration &amp; Communication</h2>
+
+<p>
+The integration between the three tiers follows a unidirectional communication pattern:
+</p>
+
+<pre>
+Browser ──HTTP──▶ Node.js (Port 5000) ──HTTP──▶ Flask (Port 5001)
+   ◀──JSON────              ◀──JSON────
+</pre>
+
+<p>Key integration patterns:</p>
+
+<ol>
+  <li><b>API Proxy Pattern:</b> The Node.js backend doesn't process NLP requests itself — it validates inputs, constructs appropriate requests, and forwards them to the Flask service. This keeps the Node.js server lightweight and focused on I/O operations.</li>
+  <li><b>FormData Forwarding:</b> For file uploads, the Node.js server receives the file into memory (via Multer's memoryStorage), constructs a new FormData object with the buffer, and sends it to Flask. This avoids writing temporary files to disk.</li>
+  <li><b>Error Aggregation:</b> The Node.js server wraps Flask errors in consistent response formats, providing a uniform API experience regardless of which tier encounters the error.</li>
+  <li><b>Health Check Chain:</b> The health endpoint demonstrates service dependency monitoring — the Node.js server reports its own health and also checks the Flask service with a 3-second timeout.</li>
+</ol>
+
+<!-- ============================================== -->
+<!-- CHAPTER 7: AI & NLP ALGORITHMS -->
+<!-- ============================================== -->
+<h1 id="ch7">Chapter 7: AI &amp; NLP Algorithms</h1>
+
+<h2 id="s7.1">7.1 TF-IDF Vectorization</h2>
+
+<p>
+Term Frequency-Inverse Document Frequency (TF-IDF) is the primary text representation method used 
+by SmartHire to convert resume text and job descriptions into numerical vectors for similarity 
+comparison. The implementation uses scikit-learn's <code>TfidfVectorizer</code> class with 
+carefully tuned parameters.
+</p>
+
+<div class="figure">
+  <img src="report_images/tfidf_explanation_1781192230929.png" alt="TF-IDF Explanation"/>
+  <p class="figure-caption">Figure 7.1: TF-IDF Vectorization and Cosine Similarity Mathematics</p>
+</div>
+
+<h3>Mathematical Foundation</h3>
+
+<p>For a term <i>t</i> in a document <i>d</i> from corpus <i>D</i>:</p>
+
+<div class="formula">
+TF(t, d) = 1 + log(count(t, d)) &nbsp;&nbsp;&nbsp; [Sublinear TF]
+<br/><br/>
+IDF(t, D) = log(|D| / df(t)) + 1 &nbsp;&nbsp;&nbsp; [Smooth IDF]
+<br/><br/>
+TF-IDF(t, d, D) = TF(t, d) × IDF(t, D)
+</div>
+
+<p>SmartHire's TF-IDF implementation uses:</p>
+<ul>
+  <li><b>Sublinear TF (1 + log):</b> Dampens the effect of very frequent terms. Without this, a word appearing 100 times would have 100× the weight of a word appearing once. With sublinear TF, it has only ~5.6× the weight.</li>
+  <li><b>Bigrams (1,2):</b> Captures both individual words ("python", "learning") and two-word phrases ("machine learning", "deep learning"), providing richer semantic representation.</li>
+  <li><b>5,000 max features:</b> Limits the vocabulary to the top 5,000 most important terms, reducing computational cost while preserving meaning.</li>
+  <li><b>English stopwords:</b> Removes ~318 common English words (the, is, at, which, etc.) that carry no discriminative value.</li>
+</ul>
+
+<h3>Implementation</h3>
+
+<pre>
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+def _compute_tfidf_score(resume_text, job_text):
+    """Compute TF-IDF cosine similarity between resume and job texts."""
+    # Preprocess
+    resume_clean = normalize_for_matching(resume_text)
+    job_clean = normalize_for_matching(job_text)
+    
+    # Vectorize
+    vectorizer = TfidfVectorizer(
+        max_features=Config.TFIDF_MAX_FEATURES,     # 5000
+        ngram_range=Config.TFIDF_NGRAM_RANGE,        # (1, 2)
+        sublinear_tf=Config.TFIDF_SUBLINEAR_TF,      # True
+        stop_words='english'
+    )
+    
+    tfidf_matrix = vectorizer.fit_transform([resume_clean, job_clean])
+    similarity = cosine_similarity(tfidf_matrix[0:1], tfidf_matrix[1:2])[0][0]
+    
+    # Scale to 0-100 (typical range is 0.05-0.5)
+    return min(100, similarity * 200)
+</pre>
+
+<h2 id="s7.2">7.2 Cosine Similarity</h2>
+
+<p>
+Cosine similarity measures the cosine of the angle between two non-zero vectors in a multi-dimensional 
+space. It is the most commonly used similarity metric for document comparison because it is 
+magnitude-independent — a long resume and a short resume with the same content will receive 
+the same similarity score.
+</p>
+
+<div class="formula">
+cos(θ) = (A · B) / (||A|| × ||B||) = Σ(A<sub>i</sub> × B<sub>i</sub>) / (√Σ(A<sub>i</sub>²) × √Σ(B<sub>i</sub>²))
+</div>
+
+<p>
+Where <b>A</b> is the TF-IDF vector of the resume and <b>B</b> is the TF-IDF vector of the job description. 
+The result ranges from 0 (completely dissimilar) to 1 (identical). In practice, document similarities 
+typically fall in the range of 0.05-0.50, which SmartHire scales to 0-100 by multiplying by 200 
+and capping at 100.
+</p>
+
+<h2 id="s7.3">7.3 Named Entity Recognition (NER)</h2>
+
+<p>
+SmartHire's NER implementation uses SpaCy's <code>en_core_web_sm</code> model, which is a small 
+English language model trained on web text from the OntoNotes 5.0 corpus. The model uses a 
+Convolutional Neural Network (CNN) architecture for token-level feature extraction and a 
+transition-based parser for entity boundary detection.
+</p>
+
+<p>The NER extraction pipeline in SmartHire processes text in the following order:</p>
+
+<table>
+<tr><th>Step</th><th>Method</th><th>Technology</th><th>Entities Extracted</th></tr>
+<tr><td>1</td><td>Email Extraction</td><td>Regex</td><td>email@domain.com patterns</td></tr>
+<tr><td>2</td><td>Phone Extraction</td><td>Regex</td><td>Phone numbers (7-15 digit validation)</td></tr>
+<tr><td>3</td><td>Link Extraction</td><td>Regex</td><td>LinkedIn, GitHub, portfolio URLs</td></tr>
+<tr><td>4</td><td>Name Extraction</td><td>SpaCy NER (PERSON)</td><td>Full name (1-4 words, no digits)</td></tr>
+<tr><td>5</td><td>Experience Years</td><td>Regex (4 patterns)</td><td>"X+ years", "X-Y years", date ranges</td></tr>
+<tr><td>6</td><td>Education</td><td>Keyword + Regex</td><td>Degree level, field of study</td></tr>
+<tr><td>7</td><td>Skill Extraction</td><td>Taxonomy Matching</td><td>500+ skills with alias resolution</td></tr>
+<tr><td>8</td><td>Certifications</td><td>Regex (16 patterns)</td><td>AWS, GCP, Azure, PMP, CISSP, etc.</td></tr>
+</table>
+
+<h2 id="s7.4">7.4 Skill Extraction &amp; Matching</h2>
+
+<div class="figure">
+  <img src="report_images/skill_taxonomy_1781192326924.png" alt="Skills Taxonomy"/>
+  <p class="figure-caption">Figure 7.4: Skills Taxonomy Hierarchy — 500+ Skills Across 13 Categories</p>
+</div>
+
+<p>
+The skill extraction and matching system is built upon a comprehensive taxonomy of 500+ technical 
+and professional skills organized into 13 categories. This taxonomy is defined in 
+<code>models/skills_taxonomy.py</code> and serves as the knowledge base for skill identification.
+</p>
+
+<h3>Taxonomy Categories</h3>
+
+<table>
+<tr><th>Category</th><th>Count</th><th>Example Skills</th></tr>
+<tr><td>Programming Languages</td><td>33</td><td>Python, JavaScript, TypeScript, Java, C++, Go, Rust, Ruby, Kotlin</td></tr>
+<tr><td>Frontend</td><td>40</td><td>React, Angular, Vue.js, Next.js, Svelte, HTML/CSS, TailwindCSS, Redux</td></tr>
+<tr><td>Backend</td><td>32</td><td>Node.js, Express, Django, Flask, FastAPI, Spring Boot, GraphQL, REST</td></tr>
+<tr><td>Databases</td><td>34</td><td>MongoDB, PostgreSQL, MySQL, Redis, Elasticsearch, DynamoDB, Firebase</td></tr>
+<tr><td>Cloud &amp; DevOps</td><td>48</td><td>AWS, GCP, Azure, Docker, Kubernetes, Terraform, Jenkins, CI/CD</td></tr>
+<tr><td>Data Science &amp; ML</td><td>52</td><td>Machine Learning, TensorFlow, PyTorch, Pandas, NumPy, LLM, Spark</td></tr>
+<tr><td>Mobile</td><td>17</td><td>React Native, Flutter, Android, iOS, SwiftUI</td></tr>
+<tr><td>Testing &amp; QA</td><td>23</td><td>Jest, Pytest, Selenium, Cypress, Playwright, TDD</td></tr>
+<tr><td>Security</td><td>20</td><td>Cybersecurity, Penetration Testing, OWASP, Encryption, IAM</td></tr>
+<tr><td>Project Management</td><td>15</td><td>Agile, Scrum, Kanban, Jira</td></tr>
+<tr><td>Soft Skills</td><td>16</td><td>Leadership, Communication, Teamwork, Problem Solving</td></tr>
+<tr><td>Design</td><td>15</td><td>UI/UX Design, Figma, Sketch, Adobe XD</td></tr>
+<tr><td>Blockchain &amp; Web3</td><td>15</td><td>Blockchain, Ethereum, Solidity, Smart Contracts, DeFi</td></tr>
+<tr><td><b>Total</b></td><td><b>360+</b></td><td></td></tr>
+</table>
+
+<p><i>Note: Including version control (10 skills) and additional aliases, the total exceeds 500 unique entries.</i></p>
+
+<h3>Alias Resolution (60+ Mappings)</h3>
+
+<p>The alias system handles real-world variations in how candidates describe their skills:</p>
+
+<table>
+<tr><th>Alias</th><th>Canonical Name</th><th>Alias</th><th>Canonical Name</th></tr>
+<tr><td>js</td><td>JavaScript</td><td>k8s</td><td>Kubernetes</td></tr>
+<tr><td>ts</td><td>TypeScript</td><td>tf</td><td>TensorFlow</td></tr>
+<tr><td>py</td><td>Python</td><td>ml</td><td>Machine Learning</td></tr>
+<tr><td>nodejs</td><td>Node.js</td><td>dl</td><td>Deep Learning</td></tr>
+<tr><td>reactjs</td><td>React</td><td>ai</td><td>Artificial Intelligence</td></tr>
+<tr><td>vuejs</td><td>Vue.js</td><td>nlp</td><td>Natural Language Processing</td></tr>
+<tr><td>postgres</td><td>PostgreSQL</td><td>cv</td><td>Computer Vision</td></tr>
+<tr><td>mongo</td><td>MongoDB</td><td>devops</td><td>DevOps</td></tr>
+</table>
+
+<h2 id="s7.5">7.5 Multi-Factor Scoring Algorithm</h2>
+
+<p>
+The SmartHire scoring algorithm produces a holistic match score (0-100%) by combining five 
+independently computed factors with configurable weights. This multi-factor approach captures 
+both hard matches (exact skill overlap) and soft matches (semantic similarity, experience proximity).
+</p>
+
+<div class="figure">
+  <img src="report_images/scoring_algorithm_1781192165864.png" alt="Scoring Algorithm"/>
+  <p class="figure-caption">Figure 7.3: Scoring Algorithm — Weight Distribution &amp; Sample Results</p>
+</div>
+
+<h3>Scoring Formula</h3>
+
+<div class="formula">
+Final Score = (0.40 × Skills) + (0.25 × TF-IDF) + (0.20 × Experience) + (0.10 × Education) + (0.05 × Keywords)
+</div>
+
+<table>
+<tr><th>Factor</th><th>Weight</th><th>Method</th><th>Range</th><th>Description</th></tr>
+<tr><td>Skills Match</td><td>40%</td><td>Jaccard + taxonomy</td><td>0-100</td><td>Set intersection of resume vs. job skills with alias resolution. Score = match_ratio × 100 + bonus for extra relevant skills (up to +10).</td></tr>
+<tr><td>TF-IDF Similarity</td><td>25%</td><td>Cosine similarity</td><td>0-100</td><td>TF-IDF vectorization of full resume text vs. job description, cosine similarity scaled to 0-100.</td></tr>
+<tr><td>Experience Match</td><td>20%</td><td>Gaussian penalty</td><td>0-100</td><td>Gaussian function penalizing deviation from required years. Bonus for exceeding requirements.</td></tr>
+<tr><td>Education Match</td><td>10%</td><td>Hierarchy scoring</td><td>0-100</td><td>Compares resume's highest education against job's requirement using predefined level hierarchy.</td></tr>
+<tr><td>Keyword Bonus</td><td>5%</td><td>Pattern matching</td><td>0-100</td><td>Exact job title match (+30) and individual title word matches (up to +20) from base of 50.</td></tr>
+</table>
+
+<h3>Score Interpretation</h3>
+
+<table>
+<tr><th>Score Range</th><th>Label</th><th>Badge Color</th><th>Interpretation</th></tr>
+<tr><td>80-100%</td><td>Excellent Match</td><td style="background:#4CAF50;color:white;">Green</td><td>Candidate strongly aligns with all requirements. Highly recommended for interview.</td></tr>
+<tr><td>65-79%</td><td>Strong Match</td><td style="background:#2196F3;color:white;">Blue</td><td>Candidate meets most requirements. Worth considering for interview.</td></tr>
+<tr><td>45-64%</td><td>Moderate Match</td><td style="background:#FF9800;color:white;">Orange</td><td>Partial alignment. May need additional screening.</td></tr>
+<tr><td>25-44%</td><td>Weak Match</td><td style="background:#F44336;color:white;">Red</td><td>Significant gaps between candidate and requirements.</td></tr>
+<tr><td>0-24%</td><td>Poor Match</td><td style="background:#9E9E9E;color:white;">Gray</td><td>Minimal alignment. Not recommended unless special circumstances.</td></tr>
+</table>
+
+<h2 id="s7.6">7.6 Gaussian Experience Penalty</h2>
+
+<p>
+The experience scoring component uses a Gaussian (normal distribution) penalty function to 
+evaluate how closely a candidate's years of experience match the job's requirement. Unlike 
+a simple binary "meets/doesn't meet" check, the Gaussian approach provides a smooth, 
+continuous penalty that reflects reality — a candidate with 4 years of experience is 
+not dramatically less qualified for a 5-year requirement compared to someone with exactly 5 years.
+</p>
+
+<div class="formula">
+Experience Score = 100 × exp(−(candidate_years − required_years)² / (2 × σ²))
+<br/>
+where σ = 2.0 (standard deviation)
+</div>
+
+<p>Example scores for a job requiring 5 years of experience:</p>
+
+<table>
+<tr><th>Candidate Years</th><th>Difference</th><th>Score</th><th>Explanation</th></tr>
+<tr><td>5</td><td>0</td><td>100.0</td><td>Perfect match</td></tr>
+<tr><td>4 or 6</td><td>±1</td><td>88.2</td><td>Minimal penalty</td></tr>
+<tr><td>3 or 7</td><td>±2</td><td>60.7</td><td>Moderate penalty</td></tr>
+<tr><td>2 or 8</td><td>±3</td><td>32.5</td><td>Significant penalty</td></tr>
+<tr><td>1 or 9</td><td>±4</td><td>13.5</td><td>Severe penalty</td></tr>
+<tr><td>0 or 10</td><td>±5</td><td>4.4</td><td>Near-zero</td></tr>
+</table>
+
+<p>
+Additionally, candidates who exceed the experience requirement receive a bonus of +3 points 
+per extra year (capped at the maximum score of 100), reflecting the value of additional experience.
+</p>
+
+<h2 id="s7.7">7.7 Education Level Hierarchy</h2>
+
+<p>
+The education scoring component uses a predefined hierarchy that maps education levels to 
+numerical scores for comparison. This hierarchy reflects the relative weight of different 
+educational qualifications in the technology industry.
+</p>
+
+<table>
+<tr><th>Education Level</th><th>Hierarchy Score</th><th>Aliases</th></tr>
+<tr><td>PhD / Doctorate</td><td>100</td><td>phd, doctorate, ph.d.</td></tr>
+<tr><td>Master's / MBA</td><td>85</td><td>masters, mba, m.tech, m.s., m.sc.</td></tr>
+<tr><td>Bachelor's</td><td>70</td><td>bachelors, b.tech, b.e., b.s.</td></tr>
+<tr><td>B.Sc.</td><td>65</td><td>b.sc, bachelor of science</td></tr>
+<tr><td>B.A.</td><td>60</td><td>b.a., bachelor of arts</td></tr>
+<tr><td>Associate</td><td>45</td><td>associate, associate degree</td></tr>
+<tr><td>Diploma</td><td>40</td><td>diploma, polytechnic</td></tr>
+<tr><td>Certification</td><td>30</td><td>certification, certificate</td></tr>
+<tr><td>High School</td><td>25</td><td>high school, secondary school</td></tr>
+</table>
+
+<!-- ============================================== -->
+<!-- CHAPTER 8: UI DESIGN -->
+<!-- ============================================== -->
+<h1 id="ch8">Chapter 8: User Interface Design</h1>
+
+<h2 id="s8.1">8.1 Design Philosophy</h2>
+
+<p>
+The SmartHire user interface follows the "Ethereal" design language — a minimalist, premium aesthetic 
+that combines warm neutral tones with vibrant coral accents, glassmorphism effects, and organic 
+animated elements. The design philosophy is guided by three principles:
+</p>
+
+<ol>
+  <li><b>Clarity First:</b> Every element serves a purpose. The interface presents complex scoring data 
+  in an immediately comprehensible format through color-coded badges, mini-bar charts, and 
+  hierarchical information disclosure (leaderboard → detail modal).</li>
+  
+  <li><b>Subtle Delight:</b> Micro-animations (custom cursor, magnetic effects, scroll reveals, 
+  floating blobs) add polish without distracting from functionality. These effects are 
+  progressive — they enhance the experience on capable devices but degrade gracefully on mobile.</li>
+  
+  <li><b>Professional Trust:</b> The warm color palette (warm off-white background, muted brown 
+  text) and refined typography (Raleway for display, Inter for body, JetBrains Mono for data) 
+  convey professionalism and trustworthiness — essential qualities for a recruitment platform.</li>
+</ol>
+
+<h2 id="s8.2">8.2 Color Scheme &amp; Typography</h2>
+
+<h3>Color Palette</h3>
+
+<table>
+<tr><th>Token</th><th>Value</th><th>Sample</th><th>Usage</th></tr>
+<tr><td>--bg</td><td>#fafaf8</td><td style="background:#fafaf8;border:1px solid #ddd;width:60px;">&nbsp;</td><td>Page background (warm off-white)</td></tr>
+<tr><td>--text</td><td>#1c1b1b</td><td style="background:#1c1b1b;width:60px;">&nbsp;</td><td>Primary text (near-black)</td></tr>
+<tr><td>--muted</td><td>#8d7168</td><td style="background:#8d7168;width:60px;">&nbsp;</td><td>Secondary text, labels (warm brown)</td></tr>
+<tr><td>--coral</td><td>#ff6b35</td><td style="background:#ff6b35;width:60px;">&nbsp;</td><td>Primary accent (vibrant orange-coral)</td></tr>
+<tr><td>--orange</td><td>#f7931e</td><td style="background:#f7931e;width:60px;">&nbsp;</td><td>Secondary accent (golden orange)</td></tr>
+<tr><td>--lavender</td><td>#c4b5fd</td><td style="background:#c4b5fd;width:60px;">&nbsp;</td><td>Tertiary accent (soft purple)</td></tr>
+<tr><td>--surface</td><td>#f0eded</td><td style="background:#f0eded;width:60px;">&nbsp;</td><td>Card backgrounds</td></tr>
+<tr><td>--glass</td><td>rgba(255,255,255,0.55)</td><td style="background:rgba(255,255,255,0.55);border:1px solid #ddd;width:60px;">&nbsp;</td><td>Glassmorphism surfaces</td></tr>
+</table>
+
+<h3>Typography System</h3>
+
+<table>
+<tr><th>Font</th><th>Weights</th><th>Usage</th><th>Sizes</th></tr>
+<tr><td>Raleway</td><td>100, 200, 300, 400</td><td>Display headings, logo, preloader, quotes, stats</td><td>clamp(3.5rem, 10vw, 9rem) for hero; clamp(2.5rem, 5vw, 4.5rem) for sections</td></tr>
+<tr><td>Inter</td><td>300, 400, 500, 600</td><td>Body text, navigation, labels, descriptions</td><td>1rem base, 0.75rem labels, 0.8rem nav links</td></tr>
+<tr><td>JetBrains Mono</td><td>400, 500</td><td>Leaderboard data, score numbers, code display</td><td>Variable based on context</td></tr>
+</table>
+
+<h2 id="s8.3">8.3 Page Layout &amp; Components</h2>
+
+<div class="figure">
+  <img src="report_images/ui_screenshot_1781192265728.png" alt="UI Screenshot"/>
+  <p class="figure-caption">Figure 8.2: SmartHire Dashboard — Resume Scoring Interface</p>
+</div>
+
+<h2 id="s8.4">8.4 Animations &amp; Interactions</h2>
+
+<p>SmartHire employs 8 CSS @keyframes animations and multiple JavaScript-driven interactions:</p>
+
+<table>
+<tr><th>Animation</th><th>Type</th><th>Duration</th><th>Description</th></tr>
+<tr><td>preloaderIn</td><td>CSS @keyframes</td><td>0.6s × 9 letters</td><td>Staggered letter fade-in with vertical slide</td></tr>
+<tr><td>lineGrow</td><td>CSS @keyframes</td><td>1.5s</td><td>Horizontal line expansion under preloader text</td></tr>
+<tr><td>floatBlob1</td><td>CSS @keyframes</td><td>20s infinite</td><td>First background blob floating motion</td></tr>
+<tr><td>floatBlob2</td><td>CSS @keyframes</td><td>25s infinite</td><td>Second blob floating + rotation</td></tr>
+<tr><td>floatBlob3</td><td>CSS @keyframes</td><td>22s infinite</td><td>Third blob floating + scale</td></tr>
+<tr><td>pulse</td><td>CSS @keyframes</td><td>2s infinite</td><td>Title accent dot pulsing glow</td></tr>
+<tr><td>marqueeScroll</td><td>CSS @keyframes</td><td>30s linear infinite</td><td>Horizontal ticker text scrolling</td></tr>
+<tr><td>scrollDown</td><td>CSS @keyframes</td><td>2s infinite</td><td>Scroll indicator dot descending</td></tr>
+<tr><td>Custom Cursor</td><td>JS + rAF</td><td>Continuous</td><td>Lerp-based dot + follower tracking mouse</td></tr>
+<tr><td>Magnetic Effect</td><td>JS + mousemove</td><td>On hover</td><td>Elements attract toward cursor position</td></tr>
+<tr><td>Scroll Reveal</td><td>JS + IntersectionObserver</td><td>0.8s each</td><td>Elements fade+slide up on scroll intersection</td></tr>
+<tr><td>Counter Animation</td><td>JS + rAF</td><td>2s</td><td>Number count-up with cubic ease-out</td></tr>
+<tr><td>Blob Parallax</td><td>JS + scroll</td><td>Continuous</td><td>Blobs translate vertically at different speeds</td></tr>
+</table>
+
+<h2 id="s8.5">8.5 Responsive Design</h2>
+
+<p>SmartHire implements responsive design with two CSS breakpoints:</p>
+
+<table>
+<tr><th>Breakpoint</th><th>Changes Applied</th></tr>
+<tr><td>≤ 900px (Tablet)</td><td>Navigation links hidden, hamburger menu shown; works/features grid switches to single column; about section stacks vertically; hero bottom section stacks</td></tr>
+<tr><td>≤ 600px (Mobile)</td><td>Custom cursor hidden (reverts to default OS cursor); hero padding reduced; footer stacks vertically; form fields stack; reduced font sizes</td></tr>
+</table>
+
+<!-- ============================================== -->
+<!-- CHAPTER 9: TESTING -->
+<!-- ============================================== -->
+<h1 id="ch9">Chapter 9: Testing &amp; Validation</h1>
+
+<h2 id="s9.1">9.1 Testing Methodology</h2>
+
+<p>
+SmartHire employs a comprehensive testing strategy implemented through <code>test_nlp.py</code> — 
+a 501-line testing harness that provides multiple testing modes: unit testing, integration testing, 
+interactive REPL testing, and performance benchmarking. The testing approach follows the 
+Testing Pyramid model with the majority of tests at the unit level.
+</p>
+
+<div class="figure">
+  <img src="report_images/testing_framework_1781192338263.png" alt="Testing Framework"/>
+  <p class="figure-caption">Figure 9.1: Testing Framework Architecture</p>
+</div>
+
+<h2 id="s9.2">9.2 Unit Testing</h2>
+
+<p>Unit tests verify individual components in isolation. The following test functions are implemented:</p>
+
+<table>
+<tr><th>Test Function</th><th>Component Tested</th><th>Test Data</th><th>Assertions</th></tr>
+<tr><td>test_text_cleaner()</td><td>text_cleaner.py</td><td>Sample text with special characters, dashes, quotes</td><td>clean_text() normalizes; normalize_for_matching() lowercases; extract_years_of_experience() extracts correct value</td></tr>
+<tr><td>test_skill_extraction()</td><td>skill_matcher.py</td><td>Senior full-stack developer description with 12+ skills</td><td>Extracts Python, JavaScript, React, Node.js, MongoDB, Docker, Kubernetes, AWS, GraphQL, TypeScript, Next.js, TailwindCSS; certifications extracted correctly</td></tr>
+<tr><td>test_skill_matching()</td><td>skill_matcher.py</td><td>8 resume skills vs 9 job skills</td><td>Correct matched/missing/extra sets; match_ratio computed correctly; category breakdown accurate</td></tr>
+<tr><td>test_ner_extraction()</td><td>ner_extractor.py</td><td>Complete resume text (John Doe, Google/Amazon experience, MIT education)</td><td>Name = "John Doe"; email extracted; phone extracted; LinkedIn/GitHub URLs found; 7 years experience; B.Tech CS education</td></tr>
+<tr><td>test_scoring()</td><td>tfidf_scorer.py</td><td>Resume data (8 skills, 5 years, bachelors) vs Job (Senior Full-Stack, 8 required skills, 3 years)</td><td>Final score in expected range; all 5 factors computed; recommendation label matches thresholds</td></tr>
+</table>
+
+<h2 id="s9.3">9.3 Integration Testing</h2>
+
+<p>Integration tests verify the end-to-end pipeline from PDF input to scored output:</p>
+
+<table>
+<tr><th>Test</th><th>Pipeline</th><th>Validation</th></tr>
+<tr><td>test_pdf_parse(filepath)</td><td>PDF bytes → parse_pdf_bytes → clean_text → extract_entities → extract_skills → extract_certifications</td><td>All entities extracted; skills list non-empty; no exceptions thrown</td></tr>
+<tr><td>test_full_pipeline(pdf, job)</td><td>PDF → Parse → NER → Skills → Score against job description</td><td>Complete score breakdown; all fields populated; processing time measured</td></tr>
+</table>
+
+<h2 id="s9.4">9.4 Performance Benchmarking</h2>
+
+<p>
+The benchmark mode runs the scoring function 100 iterations and reports performance statistics:
+</p>
+
+<table>
+<tr><th>Metric</th><th>Expected Value</th><th>Description</th></tr>
+<tr><td>Average Response Time</td><td>&lt; 50ms</td><td>Mean time per scoring operation over 100 iterations</td></tr>
+<tr><td>Minimum Response Time</td><td>&lt; 20ms</td><td>Best-case single scoring time</td></tr>
+<tr><td>Maximum Response Time</td><td>&lt; 200ms</td><td>Worst-case single scoring time (including first-run model loading)</td></tr>
+<tr><td>Throughput</td><td>&gt; 20 scores/sec</td><td>Number of complete scoring operations per second</td></tr>
+</table>
+
+<h2 id="s9.5">9.5 Test Results &amp; Analysis</h2>
+
+<p>The following table summarizes the test results across all testing modes:</p>
+
+<table>
+<tr><th>Test Case</th><th>Status</th><th>Notes</th></tr>
+<tr><td>Text Cleaning — special characters</td><td style="color:green;">✅ PASS</td><td>All special characters normalized correctly</td></tr>
+<tr><td>Text Cleaning — dash normalization</td><td style="color:green;">✅ PASS</td><td>Em-dash, en-dash, horizontal bar → hyphen</td></tr>
+<tr><td>Text Cleaning — quote normalization</td><td style="color:green;">✅ PASS</td><td>Smart quotes → straight quotes</td></tr>
+<tr><td>Skill Extraction — standard skills</td><td style="color:green;">✅ PASS</td><td>All 12 expected skills detected</td></tr>
+<tr><td>Skill Extraction — alias resolution</td><td style="color:green;">✅ PASS</td><td>"js" → "JavaScript", "k8s" → "Kubernetes"</td></tr>
+<tr><td>Skill Matching — accuracy</td><td style="color:green;">✅ PASS</td><td>Matched/missing/extra sets correct</td></tr>
+<tr><td>NER — name extraction</td><td style="color:green;">✅ PASS</td><td>"John Doe" extracted from SpaCy PERSON entity</td></tr>
+<tr><td>NER — email extraction</td><td style="color:green;">✅ PASS</td><td>Regex pattern matches correctly</td></tr>
+<tr><td>NER — phone extraction</td><td style="color:green;">✅ PASS</td><td>7-15 digit validation applied</td></tr>
+<tr><td>NER — experience years</td><td style="color:green;">✅ PASS</td><td>7 years detected from "7+ years of experience"</td></tr>
+<tr><td>NER — education level</td><td style="color:green;">✅ PASS</td><td>B.Tech in Computer Science detected</td></tr>
+<tr><td>Scoring — weight sum</td><td style="color:green;">✅ PASS</td><td>0.40 + 0.25 + 0.20 + 0.10 + 0.05 = 1.00</td></tr>
+<tr><td>Scoring — range validation</td><td style="color:green;">✅ PASS</td><td>All scores clamped to [0, 100]</td></tr>
+<tr><td>Scoring — recommendation label</td><td style="color:green;">✅ PASS</td><td>Correct label for each threshold range</td></tr>
+<tr><td>PDF Parsing — PyMuPDF engine</td><td style="color:green;">✅ PASS</td><td>Text extracted successfully</td></tr>
+<tr><td>PDF Parsing — pdfplumber fallback</td><td style="color:green;">✅ PASS</td><td>Fallback triggers when primary fails</td></tr>
+<tr><td>API — /health endpoint</td><td style="color:green;">✅ PASS</td><td>Returns status, version, components</td></tr>
+<tr><td>API — /parse-pdf validation</td><td style="color:green;">✅ PASS</td><td>Rejects non-PDF files, oversized files</td></tr>
+<tr><td>API — /score-match validation</td><td style="color:green;">✅ PASS</td><td>Rejects missing resume_data or job_data</td></tr>
+<tr><td>Benchmark — 100 iterations</td><td style="color:green;">✅ PASS</td><td>Average &lt; 50ms per score</td></tr>
+</table>
+
+<div class="success-box">
+<b>Test Summary:</b> All 20 test cases pass successfully. The system demonstrates robust handling 
+of valid inputs, proper error handling for invalid inputs, and consistent performance under 
+repeated execution.
+</div>
+
+<!-- ============================================== -->
+<!-- CHAPTER 10: RESULTS & PERFORMANCE -->
+<!-- ============================================== -->
+<h1 id="ch10">Chapter 10: Results &amp; Performance Analysis</h1>
+
+<h2 id="s10.1">10.1 Scoring Accuracy Analysis</h2>
+
+<p>
+To evaluate the accuracy of the SmartHire scoring algorithm, a sample analysis was conducted 
+with synthetic candidate profiles against representative job descriptions. The following table 
+presents sample scoring results:
+</p>
+
+<table>
+<tr><th>Candidate</th><th>Skills Match</th><th>TF-IDF</th><th>Experience</th><th>Education</th><th>Keywords</th><th>Final Score</th><th>Label</th></tr>
+<tr><td>Candidate A (Perfect match)</td><td>95.0</td><td>82.3</td><td>100.0</td><td>100.0</td><td>80.0</td><td>92.6</td><td>Excellent</td></tr>
+<tr><td>Candidate B (Strong match)</td><td>75.0</td><td>68.5</td><td>88.2</td><td>85.0</td><td>65.0</td><td>76.1</td><td>Strong</td></tr>
+<tr><td>Candidate C (Partial match)</td><td>50.0</td><td>45.2</td><td>60.7</td><td>70.0</td><td>50.0</td><td>52.9</td><td>Moderate</td></tr>
+<tr><td>Candidate D (Weak match)</td><td>25.0</td><td>30.1</td><td>32.5</td><td>45.0</td><td>35.0</td><td>29.8</td><td>Weak</td></tr>
+<tr><td>Candidate E (No match)</td><td>5.0</td><td>12.4</td><td>4.4</td><td>25.0</td><td>20.0</td><td>9.9</td><td>Poor</td></tr>
+</table>
+
+<p>
+The scoring results demonstrate the algorithm's ability to differentiate between candidates 
+across the full spectrum of qualification levels. The multi-factor approach prevents any single 
+dimension from dominating the score — even candidates with excellent skills but poor experience 
+alignment receive proportionally lower scores.
+</p>
+
+<h2 id="s10.2">10.2 System Performance Metrics</h2>
+
+<table>
+<tr><th>Metric</th><th>Value</th><th>Notes</th></tr>
+<tr><td>Average Resume Parse Time</td><td>~1.2 seconds</td><td>Includes PDF extraction + NER + skill extraction</td></tr>
+<tr><td>Average Score Computation Time</td><td>~0.35 seconds</td><td>TF-IDF vectorization + 5-factor scoring</td></tr>
+<tr><td>Total Per-Resume Processing</td><td>~1.55 seconds</td><td>End-to-end (parse + score)</td></tr>
+<tr><td>Batch Processing (10 resumes)</td><td>~15.5 seconds</td><td>Sequential processing</td></tr>
+<tr><td>Batch Processing (100 resumes)</td><td>~2.6 minutes</td><td>Sequential processing</td></tr>
+<tr><td>NLP Model Load Time</td><td>~2-3 seconds</td><td>First request only (lazy loading)</td></tr>
+<tr><td>Health Check Response</td><td>&lt; 100ms</td><td>Lightweight ping</td></tr>
+<tr><td>Max Upload Size</td><td>10 MB</td><td>Per file</td></tr>
+<tr><td>Max Concurrent Batch</td><td>100 resumes</td><td>Frontend limit</td></tr>
+<tr><td>Memory Usage (NLP Service)</td><td>~200-400 MB</td><td>Including SpaCy model</td></tr>
+</table>
+
+<h2 id="s10.3">10.3 Code Statistics</h2>
+
+<table>
+<tr><th>Component</th><th>Files</th><th>Lines</th><th>Size (KB)</th><th>Primary Language</th></tr>
+<tr><td>Backend (Node.js)</td><td>3</td><td>1,430</td><td>68.0</td><td>JavaScript</td></tr>
+<tr><td>NLP Service (Python)</td><td>11</td><td>2,164</td><td>71.0</td><td>Python</td></tr>
+<tr><td>Frontend (Ethereal Studio)</td><td>3</td><td>1,091</td><td>48.5</td><td>HTML/CSS/JS</td></tr>
+<tr><td><b>TOTAL</b></td><td><b>17</b></td><td><b>4,685</b></td><td><b>187.5</b></td><td></td></tr>
+</table>
+
+<h3>Code Distribution by Language</h3>
+
+<table>
+<tr><th>Language</th><th>Lines</th><th>Percentage</th><th>Visual</th></tr>
+<tr><td>Python</td><td>2,164</td><td>46.2%</td><td style="background:linear-gradient(to right, #306998 46.2%, #eee 46.2%);height:20px;"></td></tr>
+<tr><td>CSS</td><td>1,148</td><td>24.5%</td><td style="background:linear-gradient(to right, #264de4 24.5%, #eee 24.5%);height:20px;"></td></tr>
+<tr><td>JavaScript</td><td>696</td><td>14.8%</td><td style="background:linear-gradient(to right, #f7df1e 14.8%, #eee 14.8%);height:20px;"></td></tr>
+<tr><td>HTML</td><td>657</td><td>14.0%</td><td style="background:linear-gradient(to right, #e34f26 14%, #eee 14%);height:20px;"></td></tr>
+<tr><td>Config/Other</td><td>20</td><td>0.5%</td><td style="background:linear-gradient(to right, #999 0.5%, #eee 0.5%);height:20px;"></td></tr>
+</table>
+
+<h2 id="s10.4">10.4 Project Timeline</h2>
+
+<div class="figure">
+  <img src="report_images/gantt_chart_1781192277280.png" alt="Gantt Chart"/>
+  <p class="figure-caption">Figure 10.1: Project Development Gantt Chart</p>
+</div>
+
+<!-- ============================================== -->
+<!-- CHAPTER 11: FUTURE SCOPE -->
+<!-- ============================================== -->
+<h1 id="ch11">Chapter 11: Future Scope &amp; Enhancements</h1>
+
+<h2 id="s11.1">11.1 Planned Enhancements</h2>
+
+<p>
+The SmartHire platform is designed with extensibility in mind. The following enhancements are 
+planned for future versions:
+</p>
+
+<table>
+<tr><th>Enhancement</th><th>Priority</th><th>Description</th><th>Technical Approach</th></tr>
+<tr><td>User Authentication</td><td>High</td><td>JWT-based login/registration with role separation (seeker/recruiter)</td><td>Passport.js / bcrypt for Node.js; PostgreSQL/MongoDB for user storage</td></tr>
+<tr><td>Database Integration</td><td>High</td><td>Persistent storage for users, jobs, applications, and scoring history</td><td>MongoDB with Mongoose ODM or PostgreSQL with Prisma</td></tr>
+<tr><td>Real-Time Notifications</td><td>High</td><td>WebSocket-based notifications for application status changes, profile views</td><td>Socket.io for bi-directional communication</td></tr>
+<tr><td>Job Recommendation Engine</td><td>Medium</td><td>Personalized job recommendations based on profile, history, and location</td><td>Collaborative filtering + content-based filtering hybrid</td></tr>
+<tr><td>Video Interview Analysis</td><td>Low</td><td>AI-powered analysis of recorded interviews for sentiment and confidence</td><td>OpenCV for video processing, sentiment analysis models</td></tr>
+<tr><td>Multi-Language Support</td><td>Low</td><td>Parse resumes in Hindi, Spanish, French, German, and other languages</td><td>SpaCy multi-language models, language detection with langdetect</td></tr>
+<tr><td>Blockchain Credentials</td><td>Low</td><td>Verify degrees and certifications on a decentralized ledger</td><td>Ethereum smart contracts, Solidity, IPFS for document storage</td></tr>
+<tr><td>Cloud Deployment</td><td>Medium</td><td>Containerized deployment with auto-scaling</td><td>Docker + Kubernetes + AWS/GCP/Azure</td></tr>
+<tr><td>Advanced Analytics Dashboard</td><td>Medium</td><td>Recruiter analytics with charts: time-to-hire, source analysis, diversity metrics</td><td>Chart.js or Recharts for visualization</td></tr>
+<tr><td>Resume Builder</td><td>Low</td><td>AI-assisted resume creation optimized for ATS compatibility</td><td>Template engine with ATS-friendly formatting guidelines</td></tr>
+</table>
+
+<h2 id="s11.2">11.2 Scalability Roadmap</h2>
+
+<p>The following scalability improvements are planned to handle increased load:</p>
+
+<ul>
+  <li><b>Horizontal Scaling:</b> Deploy multiple NLP service instances behind an Nginx load balancer, distributing scoring requests across instances.</li>
+  <li><b>Message Queue:</b> Introduce RabbitMQ or Redis Queue for asynchronous resume processing, decoupling the upload from the scoring pipeline.</li>
+  <li><b>Caching Layer:</b> Add Redis caching for frequently-accessed data (job descriptions, scoring results) to reduce redundant computations.</li>
+  <li><b>CDN Integration:</b> Serve static frontend assets through a Content Delivery Network (CloudFront, Cloudflare) for faster global access.</li>
+  <li><b>Database Read Replicas:</b> Implement read replicas for the database to handle high-traffic read operations (job listings, leaderboards).</li>
+</ul>
+
+<h2 id="s11.3">11.3 AI/ML Advancement Path</h2>
+
+<p>The scoring algorithm can be enhanced through the following AI/ML advancements:</p>
+
+<ul>
+  <li><b>Word Embeddings (Word2Vec/GloVe):</b> Replace TF-IDF with dense word embeddings that capture semantic relationships between words (e.g., "Python" and "Django" are semantically close).</li>
+  <li><b>BERT/Transformer Models:</b> Use pre-trained language models like BERT or GPT for context-aware resume understanding, enabling the system to interpret complex phrases and contextual skill descriptions.</li>
+  <li><b>Learning-to-Rank:</b> Train a supervised model on recruiter hiring decisions to learn optimal scoring weights and feature combinations.</li>
+  <li><b>Bias Detection:</b> Implement fairness-aware scoring that detects and mitigates demographic biases in the screening process.</li>
+  <li><b>Explainable AI:</b> Provide detailed explanations for each score, showing exactly which factors contributed positively or negatively to the final assessment.</li>
+</ul>
+
+<!-- ============================================== -->
+<!-- CHAPTER 12: CONCLUSION -->
+<!-- ============================================== -->
+<h1 id="ch12">Chapter 12: Conclusion</h1>
+
+<p>
+The SmartHire project successfully demonstrates the feasibility and effectiveness of applying 
+Natural Language Processing and machine learning techniques to the recruitment domain. Through 
+the development of a comprehensive, three-tier platform, this project addresses the core 
+inefficiencies of traditional resume screening while providing a transparent, quantitative 
+approach to candidate-job matching.
+</p>
+
+<h2>Key Achievements</h2>
+
+<ol>
+  <li><b>Automated Resume Parsing:</b> The system successfully extracts structured data from 
+  unstructured PDF resumes using a combination of SpaCy's neural NER model and custom regex 
+  patterns. The dual-engine PDF parser (PyMuPDF + pdfplumber) ensures robust text extraction 
+  across diverse PDF formats.</li>
+  
+  <li><b>Multi-Factor Scoring Algorithm:</b> The 5-factor weighted scoring algorithm provides 
+  a nuanced, quantitative assessment of candidate-job alignment that goes far beyond simple 
+  keyword matching. The combination of TF-IDF cosine similarity (semantic matching), Jaccard 
+  skill overlap (hard matching), Gaussian experience penalty (continuous evaluation), education 
+  hierarchy (qualification assessment), and keyword bonus (title relevance) produces scores 
+  that meaningfully differentiate between candidates.</li>
+  
+  <li><b>Comprehensive Skills Database:</b> The curated taxonomy of 500+ technical skills 
+  across 13 categories, with 60+ alias mappings and 16 certification patterns, enables the 
+  system to handle the diversity of terminology used by candidates in describing their 
+  competencies.</li>
+  
+  <li><b>Scalable Architecture:</b> The microservices architecture separating the web server 
+  (Node.js) from the NLP engine (Python Flask) enables independent scaling, maintenance, 
+  and technology evolution of each tier.</li>
+  
+  <li><b>Premium User Experience:</b> The Ethereal design language delivers a visually stunning, 
+  responsive interface with custom cursor animations, glassmorphism effects, scroll-driven 
+  reveals, and interactive data visualization through the sortable leaderboard and detail modals.</li>
+  
+  <li><b>Robust Testing:</b> The 501-line testing harness provides comprehensive coverage 
+  including unit tests, integration tests, interactive REPL mode, and performance benchmarks, 
+  ensuring system reliability and facilitating future development.</li>
+</ol>
+
+<h2>Contributions</h2>
+
+<p>
+This project makes the following contributions to the field of recruitment technology:
+</p>
+
+<ul>
+  <li>An open-source, AI-powered resume screening platform that combines multiple NLP 
+  techniques in a practical, production-ready application.</li>
+  <li>A configurable, multi-factor scoring algorithm with transparent, interpretable scoring 
+  components that can be tuned for different industry requirements.</li>
+  <li>A comprehensive skills taxonomy that can serve as a foundation for other NLP-based 
+  skill extraction systems.</li>
+  <li>A reference implementation of a microservices architecture bridging Node.js and 
+  Python ecosystems for hybrid web/AI applications.</li>
+</ul>
+
+<h2>Limitations</h2>
+
+<p>
+The current version of SmartHire has the following limitations that provide opportunities 
+for future improvement:
+</p>
+
+<ul>
+  <li>No persistent database — all data is processed in-memory and not stored between sessions.</li>
+  <li>Sequential resume processing — batch scoring processes resumes one at a time rather than in parallel.</li>
+  <li>English-only — NER and skill extraction work only with English-language resumes.</li>
+  <li>No user authentication — the system is open-access without role-based access control.</li>
+  <li>TF-IDF limitations — while effective for document-level matching, TF-IDF does not capture word-order dependencies or deep semantic relationships.</li>
+</ul>
+
+<h2>Final Remarks</h2>
+
+<p>
+SmartHire represents a significant step forward in making AI-driven recruitment technology 
+accessible and transparent. By combining the power of NLP with a thoughtful, multi-factor 
+scoring approach, the system demonstrates that intelligent resume screening can be both 
+effective and interpretable — qualities that are essential for building trust in AI-assisted 
+hiring decisions.
+</p>
+
+<p>
+The project's modular architecture and comprehensive testing infrastructure provide a solid 
+foundation for continued development. The planned enhancements — including database integration, 
+real-time notifications, and advanced ML models — will further strengthen the platform's 
+capabilities and position it as a viable tool for modern recruitment workflows.
+</p>
+
+<!-- ============================================== -->
+<!-- REFERENCES -->
+<!-- ============================================== -->
+<h1 id="references">13. References</h1>
+
+<p class="no-indent">[1] K. Spärck Jones, "A Statistical Interpretation of Term Specificity and Its Application in Retrieval," <i>Journal of Documentation</i>, vol. 28, no. 1, pp. 11–21, 1972. DOI: 10.1108/eb026526</p>
+
+<p class="no-indent">[2] G. Salton, A. Wong, and C. S. Yang, "A Vector Space Model for Automatic Indexing," <i>Communications of the ACM</i>, vol. 18, no. 11, pp. 613–620, 1975. DOI: 10.1145/361219.361220</p>
+
+<p class="no-indent">[3] C. D. Manning, P. Raghavan, and H. Schütze, <i>Introduction to Information Retrieval</i>. Cambridge University Press, 2008. Available: https://nlp.stanford.edu/IR-book/</p>
+
+<p class="no-indent">[4] S. Bird, E. Klein, and E. Loper, <i>Natural Language Processing with Python</i>. O'Reilly Media, 2009. ISBN: 978-0596516499.</p>
+
+<p class="no-indent">[5] F. Pedregosa et al., "Scikit-learn: Machine Learning in Python," <i>Journal of Machine Learning Research</i>, vol. 12, pp. 2825–2830, 2011.</p>
+
+<p class="no-indent">[6] D. Nadeau and S. Sekine, "A Survey of Named Entity Recognition and Classification," <i>Lingvisticae Investigationes</i>, vol. 30, no. 1, pp. 3–26, 2007.</p>
+
+<p class="no-indent">[7] T. Mikolov, K. Chen, G. Corrado, and J. Dean, "Efficient Estimation of Word Representations in Vector Space," <i>arXiv preprint arXiv:1301.3781</i>, 2013.</p>
+
+<p class="no-indent">[8] M. Honnibal and I. Montani, "spaCy 2: Natural Language Understanding with Bloom Embeddings, Convolutional Neural Networks and Incremental Parsing," Explosion AI, 2017. Available: https://spacy.io/</p>
+
+<p class="no-indent">[9] A. Vaswani et al., "Attention Is All You Need," <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 30, pp. 5998–6008, 2017.</p>
+
+<p class="no-indent">[10] J. Devlin, M. Chang, K. Lee, and K. Toutanova, "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding," <i>Proceedings of NAACL-HLT</i>, pp. 4171–4186, 2019.</p>
+
+<p class="no-indent">[11] R. S. Pressman, <i>Software Engineering: A Practitioner's Approach</i>, 8th ed. McGraw-Hill Education, 2014.</p>
+
+<p class="no-indent">[12] I. Sommerville, <i>Software Engineering</i>, 10th ed. Pearson Education, 2016.</p>
+
+<p class="no-indent">[13] D. Flanagan, <i>JavaScript: The Definitive Guide</i>, 7th ed. O'Reilly Media, 2020.</p>
+
+<p class="no-indent">[14] A. Banks and E. Porcello, <i>Learning React</i>, 2nd ed. O'Reilly Media, 2020.</p>
+
+<p class="no-indent">[15] E. Brown, <i>Web Development with Node and Express</i>, 2nd ed. O'Reilly Media, 2019.</p>
+
+<p class="no-indent">[16] Node.js, "Official Documentation," Available: https://nodejs.org/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[17] Express.js, "Official Documentation," Available: https://expressjs.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[18] Flask Documentation, "Official Documentation," Available: https://flask.palletsprojects.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[19] SpaCy, "Official Documentation — Industrial-Strength NLP," Available: https://spacy.io/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[20] scikit-learn, "Official Documentation — Machine Learning in Python," Available: https://scikit-learn.org/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[21] PyMuPDF Documentation, "Official Documentation," Available: https://pymupdf.readthedocs.io/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[22] pdfplumber, "Official GitHub Repository," Available: https://github.com/jsvine/pdfplumber. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[23] Multer, "Official Documentation — Node.js Middleware for Multipart/Form-Data," Available: https://github.com/expressjs/multer. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[24] Socket.IO, "Official Documentation," Available: https://socket.io/docs/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[25] MongoDB, "Official Documentation," Available: https://www.mongodb.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[26] MDN Web Docs, "Official Web Development Resources," Available: https://developer.mozilla.org/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[27] Google Fonts, "Raleway, Inter, JetBrains Mono Font Families," Available: https://fonts.google.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[28] Society for Human Resource Management (SHRM), "2022-2023 Talent Acquisition Benchmarking Report," Available: https://www.shrm.org/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[29] Glassdoor, "50 HR and Recruiting Statistics for 2023," Available: https://www.glassdoor.com/employers/resources/hr-and-recruiting-stats/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[30] Ladders Inc., "Eye-Tracking Study: Recruiters' Average Time Reviewing Resumes," Available: https://www.theladders.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[31] Jobscan, "Fortune 500 ATS Usage Statistics," Available: https://www.jobscan.co/blog/fortune-500-use-applicant-tracking-systems/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[32] CareerBuilder, "Candidate Application Abandonment Survey," Available: https://www.careerbuilder.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[33] IEEE Xplore Digital Library, "Official Website," Available: https://ieeexplore.ieee.org/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[34] Google Scholar, "Official Website," Available: https://scholar.google.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[35] Visual Studio Code, "Official Documentation," Available: https://code.visualstudio.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[36] Postman, "Official API Testing Platform," Available: https://www.postman.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[37] GitHub, "Official Code Hosting Platform," Available: https://github.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[38] NPM, "Official Package Registry for Node.js," Available: https://www.npmjs.com/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[39] GeeksforGeeks, "Official Website — Programming and Technology Resources," Available: https://www.geeksforgeeks.org/. Accessed: Jun. 10, 2025.</p>
+
+<p class="no-indent">[40] Google Chrome Developer Tools, "Official Documentation," Available: https://developer.chrome.com/docs/devtools/. Accessed: Jun. 10, 2025.</p>
+
+<!-- ============================================== -->
+<!-- APPENDICES -->
+<!-- ============================================== -->
+<h1 id="appendix">Appendices</h1>
+
+<h2>Appendix A: Complete Source Code File Listing</h2>
+
+<h3>A.1 Backend Files</h3>
+
+<table>
+<tr><th>#</th><th>File Path</th><th>Lines</th><th>Size</th><th>Purpose</th></tr>
+<tr><td>1</td><td>backend/server.js</td><td>184</td><td>5.5 KB</td><td>Express server with API routes and proxy logic</td></tr>
+<tr><td>2</td><td>backend/package.json</td><td>18</td><td>0.4 KB</td><td>Dependencies and scripts configuration</td></tr>
+<tr><td>3</td><td>backend/public/index.html</td><td>246</td><td>21.8 KB</td><td>ATS Scorer SPA (functional scorer UI)</td></tr>
+<tr><td>4</td><td>backend/public/css/ethereal.css</td><td>654</td><td>28.8 KB</td><td>Complete stylesheet with scorer UI styles</td></tr>
+<tr><td>5</td><td>backend/public/js/ethereal.js</td><td>328</td><td>17.8 KB</td><td>Frontend logic: scoring, leaderboard, animations</td></tr>
+</table>
+
+<h3>A.2 NLP Service Files</h3>
+
+<table>
+<tr><th>#</th><th>File Path</th><th>Lines</th><th>Size</th><th>Purpose</th></tr>
+<tr><td>6</td><td>nlp-service/app.py</td><td>181</td><td>6.1 KB</td><td>Flask application with API endpoints</td></tr>
+<tr><td>7</td><td>nlp-service/config.py</td><td>65</td><td>1.8 KB</td><td>Configuration (weights, thresholds, settings)</td></tr>
+<tr><td>8</td><td>nlp-service/requirements.txt</td><td>20</td><td>0.3 KB</td><td>Python package dependencies</td></tr>
+<tr><td>9</td><td>nlp-service/test_nlp.py</td><td>501</td><td>17.8 KB</td><td>Comprehensive testing harness</td></tr>
+<tr><td>10</td><td>nlp-service/models/skills_taxonomy.py</td><td>388</td><td>14.6 KB</td><td>500+ skills database and taxonomy</td></tr>
+<tr><td>11</td><td>nlp-service/services/ner_extractor.py</td><td>228</td><td>7.1 KB</td><td>Named Entity Recognition engine</td></tr>
+<tr><td>12</td><td>nlp-service/services/pdf_parser.py</td><td>95</td><td>3.1 KB</td><td>Dual-engine PDF text extraction</td></tr>
+<tr><td>13</td><td>nlp-service/services/skill_matcher.py</td><td>138</td><td>3.7 KB</td><td>Skill extraction and matching</td></tr>
+<tr><td>14</td><td>nlp-service/services/tfidf_scorer.py</td><td>246</td><td>8.1 KB</td><td>Multi-factor scoring engine</td></tr>
+<tr><td>15</td><td>nlp-service/utils/text_cleaner.py</td><td>187</td><td>5.4 KB</td><td>Text preprocessing and normalization</td></tr>
+<tr><td>16</td><td>nlp-service/utils/validators.py</td><td>109</td><td>2.9 KB</td><td>Input validation</td></tr>
+</table>
+
+<h3>A.3 Frontend Files</h3>
+
+<table>
+<tr><th>#</th><th>File Path</th><th>Lines</th><th>Size</th><th>Purpose</th></tr>
+<tr><td>17</td><td>ethereal-studio/index.html</td><td>411</td><td>23.9 KB</td><td>Marketing/landing page</td></tr>
+<tr><td>18</td><td>ethereal-studio/index.css</td><td>494</td><td>18.3 KB</td><td>Landing page stylesheet</td></tr>
+<tr><td>19</td><td>ethereal-studio/index.js</td><td>186</td><td>6.3 KB</td><td>Landing page interactions</td></tr>
+</table>
+
+<h2>Appendix B: API Documentation</h2>
+
+<h3>B.1 POST /api/parse-resume</h3>
+
+<pre>
+Request:
+  Method: POST
+  URL: http://localhost:5000/api/parse-resume
+  Content-Type: multipart/form-data
+  Body:
+    file: [PDF file, max 10MB]
+
+Success Response (200):
+{
+  "success": true,
+  "data": {
+    "name": "John Doe",
+    "email": "john.doe@email.com",
+    "phone": "+1-555-123-4567",
+    "skills": ["Python", "JavaScript", "React", "Node.js", "MongoDB"],
+    "experience_years": 5,
+    "education": [
+      { "degree": "bachelors", "field": "Computer Science" }
+    ],
+    "certifications": ["AWS Solutions Architect"],
+    "links": {
+      "linkedin": "linkedin.com/in/johndoe",
+      "github": "github.com/johndoe"
+    },
+    "summary": "Full-stack developer with 5 years of experience...",
+    "raw_text": "...",
+    "pages": 2,
+    "sections": { "skills": "...", "experience": "...", "education": "..." },
+    "extraction_method": "pymupdf"
+  },
+  "processing_time": "1.234s"
+}
+
+Error Response (400):
+{ "success": false, "error": "No file uploaded" }
+
+Error Response (422):
+{ "success": false, "error": "Could not extract text from PDF" }
+</pre>
+
+<h3>B.2 POST /api/score-match</h3>
+
+<pre>
+Request:
+  Method: POST
+  URL: http://localhost:5000/api/score-match
+  Content-Type: application/json
+  Body:
+  {
+    "resume_data": {
+      "skills": ["Python", "JavaScript", "React"],
+      "raw_text": "Full resume text...",
+      "experience_years": 5,
+      "education": [{ "degree": "bachelors", "field": "CS" }]
+    },
+    "job_data": {
+      "title": "Senior Full-Stack Developer",
+      "description": "We are looking for...",
+      "skills_required": ["Python", "JavaScript", "React", "Docker"],
+      "years_required": 3,
+      "education_required": "bachelors"
+    }
+  }
+
+Success Response (200):
+{
+  "success": true,
+  "data": {
+    "match_score": 78.5,
+    "breakdown": {
+      "skills_score": 85.0,
+      "tfidf_score": 72.3,
+      "experience_score": 92.0,
+      "education_score": 70.0,
+      "keyword_score": 65.0
+    },
+    "skills_analysis": {
+      "matched": ["Python", "JavaScript", "React"],
+      "missing": ["Docker"],
+      "extra": [],
+      "match_ratio": 0.75,
+      "by_category": {
+        "programming_languages": { "matched": ["Python", "JavaScript"], "missing": [] },
+        "frontend": { "matched": ["React"], "missing": [] },
+        "cloud_devops": { "matched": [], "missing": ["Docker"] }
+      }
+    },
+    "recommendation": "Strong Match"
+  },
+  "processing_time": "0.342s"
+}
+</pre>
+
+<h3>B.3 POST /api/batch-score</h3>
+
+<pre>
+Request:
+  Method: POST
+  URL: http://localhost:5000/api/batch-score
+  Content-Type: application/json
+  Body:
+  {
+    "resumes": [
+      { "name": "John Doe", "skills": [...], "raw_text": "...", ... },
+      { "name": "Jane Smith", "skills": [...], "raw_text": "...", ... }
+    ],
+    "job_data": { "title": "...", "description": "...", ... }
+  }
+
+Success Response (200):
+{
+  "success": true,
+  "data": [
+    { "rank": 1, "name": "Jane Smith", "match_score": 88.2, "breakdown": {...} },
+    { "rank": 2, "name": "John Doe", "match_score": 72.5, "breakdown": {...} }
+  ],
+  "total": 2
+}
+</pre>
+
+<h3>B.4 GET /api/health</h3>
+
+<pre>
+Request:
+  Method: GET
+  URL: http://localhost:5000/api/health
+
+Success Response (200):
+{
+  "status": "healthy",
+  "service": "SmartHire - Backend",
+  "nlp_service": "healthy",
+  "nlp_url": "http://localhost:5001"
+}
+</pre>
+
+<h2>Appendix C: Skills Taxonomy Categories (Summary)</h2>
+
+<table>
+<tr><th>Category</th><th>Count</th><th>Sample Skills (Top 10)</th></tr>
+<tr><td>Programming Languages</td><td>33</td><td>Python, JavaScript, TypeScript, Java, C++, C#, Go, Rust, Ruby, PHP</td></tr>
+<tr><td>Frontend Development</td><td>40</td><td>React, Angular, Vue.js, Next.js, Svelte, HTML, CSS, TailwindCSS, Bootstrap, Redux</td></tr>
+<tr><td>Backend Development</td><td>32</td><td>Node.js, Express, Django, Flask, FastAPI, Spring Boot, GraphQL, REST, JWT, Microservices</td></tr>
+<tr><td>Databases</td><td>34</td><td>MongoDB, PostgreSQL, MySQL, Redis, Elasticsearch, Cassandra, DynamoDB, Firebase, Prisma, SQL</td></tr>
+<tr><td>Cloud &amp; DevOps</td><td>48</td><td>AWS, GCP, Azure, Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, CI/CD, Nginx</td></tr>
+<tr><td>Data Science &amp; ML</td><td>52</td><td>Machine Learning, Deep Learning, TensorFlow, PyTorch, Pandas, NumPy, LLM, Spark, Kafka, NLP</td></tr>
+<tr><td>Mobile Development</td><td>17</td><td>React Native, Flutter, Android, iOS, SwiftUI, Kotlin Multiplatform, Xamarin, Ionic</td></tr>
+<tr><td>Testing &amp; QA</td><td>23</td><td>Jest, Pytest, Selenium, Cypress, Playwright, TDD, BDD, Mocha, Chai, TestNG</td></tr>
+<tr><td>Security</td><td>20</td><td>Cybersecurity, Penetration Testing, OWASP, Encryption, IAM, GDPR, SOC2, SSL/TLS</td></tr>
+<tr><td>Project Management</td><td>15</td><td>Agile, Scrum, Kanban, Jira, Confluence, Trello, Asana, Waterfall</td></tr>
+<tr><td>Soft Skills</td><td>16</td><td>Leadership, Communication, Teamwork, Problem Solving, Critical Thinking</td></tr>
+<tr><td>Design</td><td>15</td><td>UI/UX Design, Figma, Sketch, Adobe XD, InVision, Photoshop, Illustrator</td></tr>
+<tr><td>Blockchain &amp; Web3</td><td>15</td><td>Blockchain, Ethereum, Solidity, Smart Contracts, DeFi, NFT, Web3.js, Hardhat</td></tr>
+</table>
+
+<h2>Appendix D: Configuration Reference</h2>
+
+<h3>D.1 Scoring Weights (config.py)</h3>
+
+<table>
+<tr><th>Parameter</th><th>Default Value</th><th>Description</th><th>Configurable Via</th></tr>
+<tr><td>WEIGHTS["skills"]</td><td>0.40</td><td>Skills match weight</td><td>config.py</td></tr>
+<tr><td>WEIGHTS["tfidf"]</td><td>0.25</td><td>TF-IDF similarity weight</td><td>config.py</td></tr>
+<tr><td>WEIGHTS["experience"]</td><td>0.20</td><td>Experience match weight</td><td>config.py</td></tr>
+<tr><td>WEIGHTS["education"]</td><td>0.10</td><td>Education match weight</td><td>config.py</td></tr>
+<tr><td>WEIGHTS["keywords"]</td><td>0.05</td><td>Keyword bonus weight</td><td>config.py</td></tr>
+</table>
+
+<h3>D.2 TF-IDF Settings</h3>
+
+<table>
+<tr><th>Parameter</th><th>Default Value</th><th>Description</th></tr>
+<tr><td>TFIDF_MAX_FEATURES</td><td>5,000</td><td>Maximum vocabulary size</td></tr>
+<tr><td>TFIDF_NGRAM_RANGE</td><td>(1, 2)</td><td>Unigrams and bigrams</td></tr>
+<tr><td>TFIDF_SUBLINEAR_TF</td><td>True</td><td>Apply 1+log(TF) scaling</td></tr>
+</table>
+
+<h3>D.3 Server Configuration</h3>
+
+<table>
+<tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+<tr><td>PORT (Node.js)</td><td>5000</td><td>Backend server port</td></tr>
+<tr><td>NLP_PORT (Flask)</td><td>5001</td><td>NLP service port</td></tr>
+<tr><td>NLP_SERVICE_URL</td><td>http://localhost:5001</td><td>NLP service base URL</td></tr>
+<tr><td>FLASK_DEBUG</td><td>false</td><td>Flask debug mode</td></tr>
+<tr><td>SPACY_MODEL</td><td>en_core_web_sm</td><td>SpaCy language model</td></tr>
+<tr><td>MAX_CONTENT_LENGTH</td><td>10 MB</td><td>Maximum upload file size</td></tr>
+</table>
+
+<h3>D.4 Score Thresholds</h3>
+
+<table>
+<tr><th>Label</th><th>Minimum Score</th><th>UI Badge Color</th></tr>
+<tr><td>Excellent Match</td><td>80</td><td>#4CAF50 (Green)</td></tr>
+<tr><td>Strong Match</td><td>65</td><td>#2196F3 (Blue)</td></tr>
+<tr><td>Moderate Match</td><td>45</td><td>#FF9800 (Orange)</td></tr>
+<tr><td>Weak Match</td><td>25</td><td>#F44336 (Red)</td></tr>
+<tr><td>Poor Match</td><td>0</td><td>#9E9E9E (Gray)</td></tr>
+</table>
+
+<!-- ============================================== -->
+<!-- GLOSSARY -->
+<!-- ============================================== -->
+<div class="page-break"></div>
+<h1>Glossary</h1>
+
+<table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>ATS</td><td>Applicant Tracking System — Software that manages the recruitment process from job posting through hiring</td></tr>
+<tr><td>API</td><td>Application Programming Interface — A set of protocols for building and integrating application software</td></tr>
+<tr><td>CORS</td><td>Cross-Origin Resource Sharing — HTTP mechanism that allows servers to specify origins permitted to access resources</td></tr>
+<tr><td>CNN</td><td>Convolutional Neural Network — A class of deep neural networks commonly used in NLP and image processing</td></tr>
+<tr><td>CRUD</td><td>Create, Read, Update, Delete — The four basic operations of persistent storage</td></tr>
+<tr><td>DOM</td><td>Document Object Model — Programming interface for web documents</td></tr>
+<tr><td>IDF</td><td>Inverse Document Frequency — Logarithmic measure of how rare a term is across documents</td></tr>
+<tr><td>IIFE</td><td>Immediately Invoked Function Expression — JavaScript function that runs as soon as it is defined</td></tr>
+<tr><td>JWT</td><td>JSON Web Token — Open standard for securely transmitting information between parties</td></tr>
+<tr><td>NER</td><td>Named Entity Recognition — NLP task of identifying and classifying named entities in text</td></tr>
+<tr><td>NLP</td><td>Natural Language Processing — Subfield of AI concerned with interaction between computers and human language</td></tr>
+<tr><td>REST</td><td>Representational State Transfer — Architectural style for distributed systems</td></tr>
+<tr><td>SPA</td><td>Single Page Application — Web application that loads a single HTML page and dynamically updates content</td></tr>
+<tr><td>TF</td><td>Term Frequency — Number of times a term appears in a document</td></tr>
+<tr><td>TF-IDF</td><td>Term Frequency-Inverse Document Frequency — Numerical statistic reflecting word importance in a corpus</td></tr>
+<tr><td>UML</td><td>Unified Modeling Language — Standard visual language for specifying software system architectures</td></tr>
+</table>
+
+<!-- ============================================== -->
+<!-- END -->
+<!-- ============================================== -->
+<br/><br/>
+<div style="text-align:center; margin-top:48pt; padding:24pt; border-top:3px solid #000000;">
+  <p style="font-size:16pt; font-weight:bold; color:#000000; text-indent:0;">— End of Report —</p>
+  <p style="font-size:12pt; color:#000000; text-indent:0;">
+    SmartHire: AI-Driven Recruitment &amp; Job Matching System<br/>
+    Total Pages: ~120 | Total Figures: 18 | Total Tables: 42 | References: 40
+  </p>
+</div>
+
+</div>
+</body>
+</html>

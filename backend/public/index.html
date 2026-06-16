@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire — AI-Powered Recruitment Platform</title>
+    <meta name="description" content="SmartHire uses NLP-powered resume parsing and TF-IDF matching to rank thousands of candidates against your job description instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/ethereal.css">
+</head>
+<body>
+    <div id="cursor" class="cursor"></div>
+    <div id="cursor-follower" class="cursor-follower"></div>
+
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-text">
+                <span class="preloader-letter" style="--i:0">S</span><span class="preloader-letter" style="--i:1">M</span><span class="preloader-letter" style="--i:2">A</span><span class="preloader-letter" style="--i:3">R</span><span class="preloader-letter" style="--i:4">T</span><span class="preloader-letter" style="--i:5">H</span><span class="preloader-letter" style="--i:6">I</span><span class="preloader-letter" style="--i:7">R</span><span class="preloader-letter" style="--i:8">E</span>
+            </div>
+            <div class="preloader-line"></div>
+        </div>
+    </div>
+
+    <div class="blob-container" aria-hidden="true">
+        <svg class="blob blob-1" viewBox="0 0 500 500"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff6b35;stop-opacity:0.4"/><stop offset="100%" style="stop-color:#f7931e;stop-opacity:0.2"/></linearGradient></defs><path fill="url(#grad1)"><animate attributeName="d" dur="12s" repeatCount="indefinite" values="M440.5,320.5Q418,391,355.5,442.5Q293,494,226,450Q159,406,99.5,356Q40,306,34,243Q28,180,76,124Q124,68,197,44Q270,20,335,62Q400,104,434,177Q468,250,440.5,320.5Z;M453.78,319.98Q417.97,389.97,348.23,440.97Q278.48,491.97,212.48,447.48Q146.48,402.99,95.98,352.48Q45.48,301.98,42.98,243.48Q40.48,184.98,84.48,126.98Q128.48,69.48,198.48,47.98Q268.48,26.48,332.98,65.98Q397.48,105.48,441.78,177.74Q485.98,249.98,453.78,319.98Z;M440.5,320.5Q418,391,355.5,442.5Q293,494,226,450Q159,406,99.5,356Q40,306,34,243Q28,180,76,124Q124,68,197,44Q270,20,335,62Q400,104,434,177Q468,250,440.5,320.5Z"/></path></svg>
+        <svg class="blob blob-2" viewBox="0 0 500 500"><defs><linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#c4b5fd;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#a78bfa;stop-opacity:0.15"/></linearGradient></defs><path fill="url(#grad2)"><animate attributeName="d" dur="15s" repeatCount="indefinite" values="M421.08,311.53Q400.65,373.06,343.35,408.65Q286.06,444.24,222.71,437.12Q159.35,430,109.18,385Q59,340,44.18,274Q29.35,208,70.18,149Q111,90,178.18,65.47Q245.35,40.94,310.53,66.47Q375.71,91.99,412.35,152.24Q449,212.49,421.08,311.53Z;M440.91,322.53Q422.65,395.06,354.85,434.15Q287.06,473.24,218.71,449.12Q150.35,425,96.68,380Q43,335,41.18,266.5Q39.35,198,80.68,141Q122,84,190.68,57.47Q259.35,30.94,322.03,58.97Q384.71,87,418.85,148.74Q453,210.49,440.91,322.53Z;M421.08,311.53Q400.65,373.06,343.35,408.65Q286.06,444.24,222.71,437.12Q159.35,430,109.18,385Q59,340,44.18,274Q29.35,208,70.18,149Q111,90,178.18,65.47Q245.35,40.94,310.53,66.47Q375.71,91.99,412.35,152.24Q449,212.49,421.08,311.53Z"/></path></svg>
+        <svg class="blob blob-3" viewBox="0 0 500 500"><defs><linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff6b35;stop-opacity:0.15"/><stop offset="100%" style="stop-color:#c4b5fd;stop-opacity:0.1"/></linearGradient></defs><path fill="url(#grad3)"><animate attributeName="d" dur="18s" repeatCount="indefinite" values="M398.41,316.91Q411.81,383.81,352.41,421.41Q293,459,224,451.91Q155,444.81,108.59,393.41Q62.19,342,51.59,275.5Q41,209,78.09,150.5Q115.19,92,183.09,60.59Q251,29.19,316.91,56.09Q382.81,83,391.41,166.5Q400,250,398.41,316.91Z;M410.91,310.41Q398.81,370.81,349.41,415.91Q300,461,231,455.91Q162,450.81,110.09,401.41Q58.19,352,52.59,282.5Q47,213,82.59,152Q118.19,91,189.09,66.59Q260,42.19,321.41,66.59Q382.81,91,403.91,158Q425,225,410.91,310.41Z;M398.41,316.91Q411.81,383.81,352.41,421.41Q293,459,224,451.91Q155,444.81,108.59,393.41Q62.19,342,51.59,275.5Q41,209,78.09,150.5Q115.19,92,183.09,60.59Q251,29.19,316.91,56.09Q382.81,83,391.41,166.5Q400,250,398.41,316.91Z"/></path></svg>
+    </div>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo magnetic" data-strength="20"><span class="logo-dot"></span><span>smarthire</span></a>
+            <div class="nav-links">
+                <a href="#how-it-works" class="nav-link magnetic" data-strength="15">How It Works</a>
+                <a href="#scorer" class="nav-link magnetic" data-strength="15">Upload & Score</a>
+                <a href="#leaderboard" class="nav-link nav-link-cta magnetic" data-strength="15">Leaderboard</a>
+                <a href="#about" class="nav-link magnetic" data-strength="15">About</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+                <button id="themeToggle" class="theme-toggle magnetic" data-strength="10" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="theme-toggle-knob">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                    </span>
+                </button>
+                <button id="menu-toggle" class="menu-toggle magnetic" data-strength="20" aria-label="Toggle menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="#how-it-works" class="mobile-link" data-index="0">How It Works</a>
+            <a href="#scorer" class="mobile-link" data-index="1">Upload & Score</a>
+            <a href="#leaderboard" class="mobile-link" data-index="2">Leaderboard</a>
+            <a href="#about" class="mobile-link" data-index="3">About</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <div class="hero-label reveal-up"><span class="label-line"></span><span>AI-POWERED RECRUITMENT — REIMAGINED</span></div>
+                <h1 class="hero-title">
+                    <span class="title-line reveal-up" style="--delay:0.1s"><span class="title-word" data-text="Smart">Smart</span><span class="title-word" data-text="Hire">Hire</span></span>
+                    <span class="title-line title-line-indent reveal-up" style="--delay:0.2s"><span class="title-word title-word-outline" data-text="Platform">Platform</span><span class="title-accent">●</span></span>
+                </h1>
+                <div class="hero-bottom">
+                    <p class="hero-description reveal-up" style="--delay:0.4s">Parse thousands of resumes instantly.<br>Rank every candidate with NLP precision.<br>Find your perfect hire — in seconds.</p>
+                    <a href="#scorer" id="explore-btn" class="explore-btn magnetic reveal-up" data-strength="30" style="--delay:0.5s">
+                        <span class="btn-text">Start Screening</span>
+                        <span class="btn-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator reveal-up" style="--delay:0.7s"><div class="scroll-line"><div class="scroll-dot"></div></div><span>Scroll</span></div>
+        </section>
+
+        <!-- Marquee -->
+        <section class="marquee-section"><div class="marquee"><div class="marquee-inner">
+            <span>Batch Parsing</span><span class="marquee-dot">✦</span><span>NLP Engine</span><span class="marquee-dot">✦</span><span>Candidate Ranking</span><span class="marquee-dot">✦</span><span>Smart Screening</span><span class="marquee-dot">✦</span><span>TF-IDF Scoring</span><span class="marquee-dot">✦</span><span>Leaderboard</span><span class="marquee-dot">✦</span>
+            <span>Batch Parsing</span><span class="marquee-dot">✦</span><span>NLP Engine</span><span class="marquee-dot">✦</span><span>Candidate Ranking</span><span class="marquee-dot">✦</span><span>Smart Screening</span><span class="marquee-dot">✦</span><span>TF-IDF Scoring</span><span class="marquee-dot">✦</span><span>Leaderboard</span><span class="marquee-dot">✦</span>
+        </div></div></section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="about-section">
+            <div class="about-content">
+                <div class="about-left">
+                    <div class="section-label reveal-up"><span class="label-number">01</span><span class="label-line"></span><span>HOW IT WORKS</span></div>
+                    <h2 class="about-title"><span class="reveal-up" style="--delay:0.1s">Hire smarter</span><span class="reveal-up" style="--delay:0.2s">not</span><span class="reveal-up about-title-accent" style="--delay:0.3s">harder.</span></h2>
+                </div>
+                <div class="about-right">
+                    <div class="step-item reveal-up" style="--delay:0.2s"><span class="step-number">01</span><div><h3 class="step-title">Post Your Job</h3><p class="about-text">Define the role — title, description, required skills, experience level, and education. Our engine uses every detail to build the scoring profile.</p></div></div>
+                    <div class="step-item reveal-up" style="--delay:0.3s"><span class="step-number">02</span><div><h3 class="step-title">Upload Resumes</h3><p class="about-text">Drag and drop hundreds of PDF resumes at once. Our NLP microservice parses each one in parallel — extracting skills, experience, education, and contact info.</p></div></div>
+                    <div class="step-item reveal-up" style="--delay:0.4s"><span class="step-number">03</span><div><h3 class="step-title">View Leaderboard</h3><p class="about-text">Every candidate is scored and ranked instantly. Sort by overall match, skills, experience, education, or keywords. Find your best hires in seconds, not weeks.</p></div></div>
+                    <div class="about-stats reveal-up" style="--delay:0.5s">
+                        <div class="stat"><span class="stat-number" data-target="95">0</span><span class="stat-suffix">%</span><span class="stat-label">Accuracy</span></div>
+                        <div class="stat"><span class="stat-number" data-target="500">0</span><span class="stat-suffix">+</span><span class="stat-label">Resumes/Min</span></div>
+                        <div class="stat"><span class="stat-number" data-target="10">0</span><span class="stat-suffix">x</span><span class="stat-label">Faster</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scorer Section -->
+        <section id="scorer" class="works-section">
+            <div class="section-header">
+                <div class="section-label reveal-up"><span class="label-number">02</span><span class="label-line"></span><span>UPLOAD & SCORE</span></div>
+                <h2 class="section-title reveal-up" style="--delay:0.1s">Screen <span class="title-accent">●</span> Candidates</h2>
+            </div>
+
+            <!-- NLP Status -->
+            <div class="nlp-badge reveal-up" style="--delay:0.15s"><span class="nlp-dot" id="nlpDot"></span><span id="nlpStatus">Checking NLP Service...</span></div>
+
+            <div class="scorer-grid reveal-up" style="--delay:0.2s">
+                <!-- Job Description Card -->
+                <div class="glass-card">
+                    <div class="glass-card-header"><span class="glass-card-icon">💼</span><div><h3 class="glass-card-title">Job Description</h3><p class="glass-card-sub">Define the role you're hiring for</p></div></div>
+                    <div class="field-group"><label class="field-label" for="jobTitle">Job Title</label><input class="field-input" type="text" id="jobTitle" placeholder="e.g. Senior Full-Stack Developer"></div>
+                    <div class="field-group"><label class="field-label" for="jobDescription">Description & Requirements</label><textarea class="field-textarea" id="jobDescription" placeholder="Paste the full job description with required skills, qualifications, and responsibilities..."></textarea></div>
+                    <div class="field-row">
+                        <div class="field-half"><label class="field-label" for="expRequired">Experience</label><select class="field-input" id="expRequired"><option value="0">Any</option><option value="1">1+ yrs</option><option value="2">2+ yrs</option><option value="3">3+ yrs</option><option value="5">5+ yrs</option><option value="7">7+ yrs</option><option value="10">10+ yrs</option></select></div>
+                        <div class="field-half"><label class="field-label" for="eduRequired">Education</label><select class="field-input" id="eduRequired"><option value="">Any</option><option value="high school">High School</option><option value="bachelors">Bachelor's</option><option value="masters">Master's</option><option value="phd">PhD</option></select></div>
+                    </div>
+                </div>
+
+                <!-- Batch Upload Card -->
+                <div class="glass-card">
+                    <div class="glass-card-header"><span class="glass-card-icon">📄</span><div><h3 class="glass-card-title">Upload Resumes</h3><p class="glass-card-sub">Drop multiple PDF files at once</p></div></div>
+                    <div class="dropzone" id="dropzone">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p class="dropzone-text">Drop PDF resumes here or click to browse</p>
+                        <p class="dropzone-hint">PDF only · Up to 100 files · 10MB each</p>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf" multiple style="display:none">
+                    <div class="file-list" id="fileList"></div>
+                    <div class="file-actions" id="fileActions" style="display:none">
+                        <span class="file-count" id="fileCount">0 files selected</span>
+                        <button class="btn-clear" id="clearFiles">Clear All</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score Button -->
+            <div class="score-action reveal-up" style="--delay:0.3s">
+                <button class="explore-btn score-btn magnetic" id="scoreBtn" data-strength="30" disabled>
+                    <span class="btn-text" id="scoreBtnText">⚡ Score All Resumes</span>
+                    <span class="btn-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+                </button>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-container" id="progressContainer" style="display:none">
+                <div class="progress-header"><span id="progressText">Processing resumes...</span><span id="progressPercent">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <section id="leaderboard" class="works-section">
+            <div class="section-header">
+                <div class="section-label reveal-up"><span class="label-number">03</span><span class="label-line"></span><span>CANDIDATE LEADERBOARD</span></div>
+                <h2 class="section-title reveal-up" style="--delay:0.1s">Rankings <span class="title-accent">●</span> Live</h2>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="lb-stats" id="lbStats" style="display:none">
+                <div class="lb-stat"><span class="lb-stat-value" id="statTotal">0</span><span class="lb-stat-label">Candidates</span></div>
+                <div class="lb-stat"><span class="lb-stat-value" id="statAvg">0</span><span class="lb-stat-label">Avg Score</span></div>
+                <div class="lb-stat"><span class="lb-stat-value" id="statTop">—</span><span class="lb-stat-label">Top Match</span></div>
+                <div class="lb-stat"><span class="lb-stat-value" id="statTime">0s</span><span class="lb-stat-label">Total Time</span></div>
+            </div>
+
+            <!-- Leaderboard Table -->
+            <div class="lb-table-wrap" id="lbTableWrap" style="display:none">
+                <table class="lb-table">
+                    <thead><tr>
+                        <th class="lb-th sortable" data-sort="rank">#</th>
+                        <th class="lb-th sortable" data-sort="name">Candidate</th>
+                        <th class="lb-th sortable active" data-sort="match_score">Score</th>
+                        <th class="lb-th sortable" data-sort="skills">Skills</th>
+                        <th class="lb-th sortable" data-sort="experience">Exp</th>
+                        <th class="lb-th sortable" data-sort="education">Edu</th>
+                        <th class="lb-th sortable" data-sort="keywords">Keywords</th>
+                        <th class="lb-th">Details</th>
+                    </tr></thead>
+                    <tbody id="lbBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="lb-empty" id="lbEmpty">
+                <p class="lb-empty-icon">📊</p>
+                <p class="lb-empty-text">Upload resumes and score them to see the leaderboard</p>
+            </div>
+        </section>
+
+        <!-- Reversed Marquee -->
+        <section class="marquee-section marquee-reverse"><div class="marquee"><div class="marquee-inner marquee-reverse-anim">
+            <span>Intelligence</span><span class="marquee-dot">◆</span><span>Precision</span><span class="marquee-dot">◆</span><span>Speed</span><span class="marquee-dot">◆</span><span>Insight</span><span class="marquee-dot">◆</span>
+            <span>Intelligence</span><span class="marquee-dot">◆</span><span>Precision</span><span class="marquee-dot">◆</span><span>Speed</span><span class="marquee-dot">◆</span><span>Insight</span><span class="marquee-dot">◆</span>
+            <span>Intelligence</span><span class="marquee-dot">◆</span><span>Precision</span><span class="marquee-dot">◆</span><span>Speed</span><span class="marquee-dot">◆</span><span>Insight</span><span class="marquee-dot">◆</span>
+        </div></div></section>
+
+        <!-- About -->
+        <section id="about" class="about-section about-section-alt">
+            <div class="about-content">
+                <div class="about-left">
+                    <div class="section-label reveal-up"><span class="label-number">04</span><span class="label-line"></span><span>ABOUT SMARTHIRE</span></div>
+                    <h2 class="about-title"><span class="reveal-up" style="--delay:0.1s">Built for</span><span class="reveal-up" style="--delay:0.2s">the future</span><span class="reveal-up about-title-accent" style="--delay:0.3s">of hiring.</span></h2>
+                </div>
+                <div class="about-right">
+                    <p class="about-text reveal-up" style="--delay:0.3s">SmartHire is a full-stack AI recruitment platform that parses thousands of resumes, extracts structured data via NLP, and ranks every candidate with TF-IDF precision scoring.</p>
+                    <p class="about-text reveal-up" style="--delay:0.4s">Built with <em>Node.js</em>, <em>Python Flask</em>, <em>SpaCy NLP</em>, and <em>scikit-learn</em> — SmartHire transforms the hiring pipeline from manual chaos to intelligent automation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact" class="contact-section">
+            <div class="contact-content">
+                <div class="section-label reveal-up"><span class="label-number">05</span><span class="label-line"></span><span>GET IN TOUCH</span></div>
+                <h2 class="contact-title reveal-up" style="--delay:0.1s">Ready to hire<br><span class="contact-title-accent">smarter?</span></h2>
+                <a href="mailto:hello@smarthire.dev" class="contact-email magnetic reveal-up" data-strength="20" style="--delay:0.2s">hello@smarthire.dev</a>
+                <div class="contact-socials reveal-up" style="--delay:0.3s">
+                    <a href="#" class="social-link magnetic" data-strength="15">GitHub</a>
+                    <a href="#" class="social-link magnetic" data-strength="15">LinkedIn</a>
+                    <a href="#" class="social-link magnetic" data-strength="15">Docs</a>
+                </div>
+            </div>
+            <div class="footer-bottom"><span class="footer-copy">© 2024 SmartHire Platform</span><span class="footer-made">Powered by intelligence</span></div>
+        </footer>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Candidate Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal glass-card">
+            <div class="modal-header"><h3 class="modal-title" id="modalTitle">Candidate Details</h3><button class="modal-close" id="modalClose">✕</button></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/ethereal.js"></script>
+</body>
+</html>

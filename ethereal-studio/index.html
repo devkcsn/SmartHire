@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire — AI-Powered Recruitment Platform</title>
+    <meta name="description" content="SmartHire uses NLP-powered resume parsing, intelligent job matching, and real-time screening to revolutionize how companies find and hire the perfect talent.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div id="cursor" class="cursor"></div>
+    <div id="cursor-follower" class="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-text">
+                <span class="preloader-letter" style="--i:0">S</span>
+                <span class="preloader-letter" style="--i:1">M</span>
+                <span class="preloader-letter" style="--i:2">A</span>
+                <span class="preloader-letter" style="--i:3">R</span>
+                <span class="preloader-letter" style="--i:4">T</span>
+                <span class="preloader-letter" style="--i:5">H</span>
+                <span class="preloader-letter" style="--i:6">I</span>
+                <span class="preloader-letter" style="--i:7">R</span>
+                <span class="preloader-letter" style="--i:8">E</span>
+            </div>
+            <div class="preloader-line"></div>
+        </div>
+    </div>
+
+    <!-- Floating Background Blobs -->
+    <div class="blob-container" aria-hidden="true">
+        <svg class="blob blob-1" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:0.4" />
+                    <stop offset="100%" style="stop-color:#f7931e;stop-opacity:0.2" />
+                </linearGradient>
+            </defs>
+            <path fill="url(#grad1)">
+                <animate attributeName="d" dur="12s" repeatCount="indefinite"
+                    values="M440.5,320.5Q418,391,355.5,442.5Q293,494,226,450Q159,406,99.5,356Q40,306,34,243Q28,180,76,124Q124,68,197,44Q270,20,335,62Q400,104,434,177Q468,250,440.5,320.5Z;
+                    M453.78,319.98Q417.97,389.97,348.23,440.97Q278.48,491.97,212.48,447.48Q146.48,402.99,95.98,352.48Q45.48,301.98,42.98,243.48Q40.48,184.98,84.48,126.98Q128.48,69.48,198.48,47.98Q268.48,26.48,332.98,65.98Q397.48,105.48,441.78,177.74Q485.98,249.98,453.78,319.98Z;
+                    M440.5,320.5Q418,391,355.5,442.5Q293,494,226,450Q159,406,99.5,356Q40,306,34,243Q28,180,76,124Q124,68,197,44Q270,20,335,62Q400,104,434,177Q468,250,440.5,320.5Z"
+                />
+            </path>
+        </svg>
+        <svg class="blob blob-2" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#c4b5fd;stop-opacity:0.3" />
+                    <stop offset="100%" style="stop-color:#a78bfa;stop-opacity:0.15" />
+                </linearGradient>
+            </defs>
+            <path fill="url(#grad2)">
+                <animate attributeName="d" dur="15s" repeatCount="indefinite"
+                    values="M421.08,311.53Q400.65,373.06,343.35,408.65Q286.06,444.24,222.71,437.12Q159.35,430,109.18,385Q59,340,44.18,274Q29.35,208,70.18,149Q111,90,178.18,65.47Q245.35,40.94,310.53,66.47Q375.71,91.99,412.35,152.24Q449,212.49,421.08,311.53Z;
+                    M440.91,322.53Q422.65,395.06,354.85,434.15Q287.06,473.24,218.71,449.12Q150.35,425,96.68,380Q43,335,41.18,266.5Q39.35,198,80.68,141Q122,84,190.68,57.47Q259.35,30.94,322.03,58.97Q384.71,87,418.85,148.74Q453,210.49,440.91,322.53Z;
+                    M421.08,311.53Q400.65,373.06,343.35,408.65Q286.06,444.24,222.71,437.12Q159.35,430,109.18,385Q59,340,44.18,274Q29.35,208,70.18,149Q111,90,178.18,65.47Q245.35,40.94,310.53,66.47Q375.71,91.99,412.35,152.24Q449,212.49,421.08,311.53Z"
+                />
+            </path>
+        </svg>
+        <svg class="blob blob-3" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:0.15" />
+                    <stop offset="100%" style="stop-color:#c4b5fd;stop-opacity:0.1" />
+                </linearGradient>
+            </defs>
+            <path fill="url(#grad3)">
+                <animate attributeName="d" dur="18s" repeatCount="indefinite"
+                    values="M398.41,316.91Q411.81,383.81,352.41,421.41Q293,459,224,451.91Q155,444.81,108.59,393.41Q62.19,342,51.59,275.5Q41,209,78.09,150.5Q115.19,92,183.09,60.59Q251,29.19,316.91,56.09Q382.81,83,391.41,166.5Q400,250,398.41,316.91Z;
+                    M410.91,310.41Q398.81,370.81,349.41,415.91Q300,461,231,455.91Q162,450.81,110.09,401.41Q58.19,352,52.59,282.5Q47,213,82.59,152Q118.19,91,189.09,66.59Q260,42.19,321.41,66.59Q382.81,91,403.91,158Q425,225,410.91,310.41Z;
+                    M398.41,316.91Q411.81,383.81,352.41,421.41Q293,459,224,451.91Q155,444.81,108.59,393.41Q62.19,342,51.59,275.5Q41,209,78.09,150.5Q115.19,92,183.09,60.59Q251,29.19,316.91,56.09Q382.81,83,391.41,166.5Q400,250,398.41,316.91Z"
+                />
+            </path>
+        </svg>
+    </div>
+
+    <!-- Subtle Grid Background -->
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo magnetic" data-strength="20">
+                <span class="logo-dot"></span>
+                <span>smarthire</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link magnetic" data-strength="15">Features</a>
+                <a href="#how-it-works" class="nav-link magnetic" data-strength="15">How It Works</a>
+                <a href="#about" class="nav-link magnetic" data-strength="15">About</a>
+                <a href="#contact" class="nav-link magnetic" data-strength="15">Contact</a>
+            </div>
+            <button id="menu-toggle" class="menu-toggle magnetic" data-strength="20" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="#features" class="mobile-link" data-index="0">Features</a>
+            <a href="#how-it-works" class="mobile-link" data-index="1">How It Works</a>
+            <a href="#about" class="mobile-link" data-index="2">About</a>
+            <a href="#contact" class="mobile-link" data-index="3">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <div class="hero-label reveal-up">
+                    <span class="label-line"></span>
+                    <span>AI-POWERED RECRUITMENT — REIMAGINED</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line reveal-up" style="--delay: 0.1s">
+                        <span class="title-word" data-text="Smart">Smart</span><span class="title-word" data-text="Hire">Hire</span>
+                    </span>
+                    <span class="title-line title-line-indent reveal-up" style="--delay: 0.2s">
+                        <span class="title-word title-word-outline" data-text="Platform">Platform</span>
+                        <span class="title-accent">●</span>
+                    </span>
+                </h1>
+                <div class="hero-bottom">
+                    <p class="hero-description reveal-up" style="--delay: 0.4s">
+                        Where NLP meets hiring intelligence —<br>
+                        parse resumes, match talent, and build<br>
+                        extraordinary teams with silence and precision.
+                    </p>
+                    <a href="#features" id="explore-btn" class="explore-btn magnetic reveal-up" data-strength="30" style="--delay: 0.5s">
+                        <span class="btn-text">Get Started</span>
+                        <span class="btn-arrow">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator reveal-up" style="--delay: 0.7s">
+                <div class="scroll-line">
+                    <div class="scroll-dot"></div>
+                </div>
+                <span>Scroll</span>
+            </div>
+        </section>
+
+        <!-- Marquee Section -->
+        <section class="marquee-section">
+            <div class="marquee">
+                <div class="marquee-inner">
+                    <span>Resume Parsing</span><span class="marquee-dot">✦</span>
+                    <span>NLP Engine</span><span class="marquee-dot">✦</span>
+                    <span>Job Matching</span><span class="marquee-dot">✦</span>
+                    <span>Smart Screening</span><span class="marquee-dot">✦</span>
+                    <span>TF-IDF Scoring</span><span class="marquee-dot">✦</span>
+                    <span>Real-Time Chat</span><span class="marquee-dot">✦</span>
+                    <span>Resume Parsing</span><span class="marquee-dot">✦</span>
+                    <span>NLP Engine</span><span class="marquee-dot">✦</span>
+                    <span>Job Matching</span><span class="marquee-dot">✦</span>
+                    <span>Smart Screening</span><span class="marquee-dot">✦</span>
+                    <span>TF-IDF Scoring</span><span class="marquee-dot">✦</span>
+                    <span>Real-Time Chat</span><span class="marquee-dot">✦</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="works-section">
+            <div class="section-header">
+                <div class="section-label reveal-up">
+                    <span class="label-number">01</span>
+                    <span class="label-line"></span>
+                    <span>CORE FEATURES</span>
+                </div>
+                <h2 class="section-title reveal-up" style="--delay: 0.1s">
+                    Intelligent <span class="title-accent">●</span> Hiring
+                </h2>
+            </div>
+            <div class="works-grid">
+                <article class="work-card work-card-large reveal-up" style="--delay: 0.2s">
+                    <a href="#" class="work-link magnetic" data-strength="10">
+                        <div class="work-image-wrapper">
+                            <img src="images/smarthire-resume.png" alt="AI Resume Parsing — NLP-powered entity extraction" class="work-image" loading="lazy">
+                            <div class="work-overlay">
+                                <span class="work-view">Explore Feature</span>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">NLP Engine</span>
+                            <h3 class="work-title">AI Resume Parsing</h3>
+                            <span class="work-year">SpaCy + NER</span>
+                        </div>
+                    </a>
+                    <p class="feature-desc reveal-up" style="--delay: 0.3s">Upload any PDF resume and our NLP engine extracts names, skills, experience, education, and contact details using Named Entity Recognition — instantly and accurately.</p>
+                </article>
+                <article class="work-card reveal-up" style="--delay: 0.3s">
+                    <a href="#" class="work-link magnetic" data-strength="10">
+                        <div class="work-image-wrapper">
+                            <img src="images/smarthire-matching.png" alt="Smart Job Matching — TF-IDF algorithm" class="work-image" loading="lazy">
+                            <div class="work-overlay">
+                                <span class="work-view">Explore Feature</span>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Algorithm</span>
+                            <h3 class="work-title">Smart Job Matching</h3>
+                            <span class="work-year">TF-IDF</span>
+                        </div>
+                    </a>
+                    <p class="feature-desc reveal-up" style="--delay: 0.4s">Our TF-IDF matching engine ranks candidates against job requirements, scoring skills, experience, and keyword relevance in real-time.</p>
+                </article>
+                <article class="work-card reveal-up" style="--delay: 0.4s">
+                    <a href="#" class="work-link magnetic" data-strength="10">
+                        <div class="work-image-wrapper">
+                            <img src="images/smarthire-hero.png" alt="Real-Time Communication — Socket.io powered" class="work-image" loading="lazy">
+                            <div class="work-overlay">
+                                <span class="work-view">Explore Feature</span>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Real-Time</span>
+                            <h3 class="work-title">Live Communication</h3>
+                            <span class="work-year">Socket.io</span>
+                        </div>
+                    </a>
+                    <p class="feature-desc reveal-up" style="--delay: 0.5s">Instant notifications, live chat between recruiters and candidates, and real-time application status updates via WebSocket technology.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="about-section">
+            <div class="about-content">
+                <div class="about-left">
+                    <div class="section-label reveal-up">
+                        <span class="label-number">02</span>
+                        <span class="label-line"></span>
+                        <span>HOW IT WORKS</span>
+                    </div>
+                    <h2 class="about-title">
+                        <span class="reveal-up" style="--delay: 0.1s">Hire smarter</span>
+                        <span class="reveal-up" style="--delay: 0.2s">not</span>
+                        <span class="reveal-up about-title-accent" style="--delay: 0.3s">harder.</span>
+                    </h2>
+                </div>
+                <div class="about-right">
+                    <div class="step-item reveal-up" style="--delay: 0.2s">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3 class="step-title">Upload & Parse</h3>
+                            <p class="about-text">Candidates upload PDF resumes. Our NLP microservice powered by SpaCy and NLTK extracts structured data — skills, experience, education, and contact info — in seconds.</p>
+                        </div>
+                    </div>
+                    <div class="step-item reveal-up" style="--delay: 0.3s">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3 class="step-title">Match & Rank</h3>
+                            <p class="about-text">The TF-IDF matching engine compares parsed profiles against job descriptions, generating a precision relevance score that ranks candidates by best fit.</p>
+                        </div>
+                    </div>
+                    <div class="step-item reveal-up" style="--delay: 0.4s">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3 class="step-title">Connect & Hire</h3>
+                            <p class="about-text">Recruiters review ranked shortlists, communicate with top candidates through real-time chat, schedule interviews, and make data-driven hiring decisions.</p>
+                        </div>
+                    </div>
+                    <div class="about-stats reveal-up" style="--delay: 0.5s">
+                        <div class="stat">
+                            <span class="stat-number" data-target="95">0</span><span class="stat-suffix">%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="10">0</span><span class="stat-suffix">x</span>
+                            <span class="stat-label">Faster Screening</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="500">0</span><span class="stat-suffix">+</span>
+                            <span class="stat-label">Resumes/Min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image-container reveal-up" style="--delay: 0.4s">
+                <div class="about-image-wrapper">
+                    <img src="images/smarthire-team.png" alt="SmartHire team collaborating" class="about-image" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy / Tech Stack Section -->
+        <section class="philosophy-section">
+            <div class="philosophy-content">
+                <blockquote class="philosophy-quote reveal-up">
+                    <span class="quote-mark">"</span>
+                    <p>The best hire isn't found — it's intelligently matched.</p>
+                </blockquote>
+            </div>
+            <!-- Tech Stack Pills -->
+            <div class="tech-stack reveal-up" style="--delay: 0.2s">
+                <span class="tech-pill">React</span>
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">PostgreSQL</span>
+                <span class="tech-pill">Python Flask</span>
+                <span class="tech-pill">SpaCy NLP</span>
+                <span class="tech-pill">Socket.io</span>
+                <span class="tech-pill">TF-IDF</span>
+                <span class="tech-pill">NLTK</span>
+            </div>
+        </section>
+
+        <!-- Second Marquee (reversed) -->
+        <section class="marquee-section marquee-reverse">
+            <div class="marquee">
+                <div class="marquee-inner marquee-reverse-anim">
+                    <span>Intelligence</span><span class="marquee-dot">◆</span>
+                    <span>Precision</span><span class="marquee-dot">◆</span>
+                    <span>Speed</span><span class="marquee-dot">◆</span>
+                    <span>Insight</span><span class="marquee-dot">◆</span>
+                    <span>Intelligence</span><span class="marquee-dot">◆</span>
+                    <span>Precision</span><span class="marquee-dot">◆</span>
+                    <span>Speed</span><span class="marquee-dot">◆</span>
+                    <span>Insight</span><span class="marquee-dot">◆</span>
+                    <span>Intelligence</span><span class="marquee-dot">◆</span>
+                    <span>Precision</span><span class="marquee-dot">◆</span>
+                    <span>Speed</span><span class="marquee-dot">◆</span>
+                    <span>Insight</span><span class="marquee-dot">◆</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section about-section-alt">
+            <div class="about-content">
+                <div class="about-left">
+                    <div class="section-label reveal-up">
+                        <span class="label-number">03</span>
+                        <span class="label-line"></span>
+                        <span>ABOUT SMARTHIRE</span>
+                    </div>
+                    <h2 class="about-title">
+                        <span class="reveal-up" style="--delay: 0.1s">Built for</span>
+                        <span class="reveal-up" style="--delay: 0.2s">the future</span>
+                        <span class="reveal-up about-title-accent" style="--delay: 0.3s">of hiring.</span>
+                    </h2>
+                </div>
+                <div class="about-right">
+                    <p class="about-text reveal-up" style="--delay: 0.3s">
+                        SmartHire is a full-stack MERN/PERN recruitment platform that integrates an 
+                        AI-powered NLP microservice for automated resume screening and intelligent 
+                        candidate-job matching.
+                    </p>
+                    <p class="about-text reveal-up" style="--delay: 0.4s">
+                        Built with <em>React</em>, <em>Node.js</em>, <em>PostgreSQL</em>, and a 
+                        <em>Python Flask</em> NLP engine using SpaCy and NLTK — SmartHire transforms 
+                        the hiring pipeline from manual chaos to intelligent automation.
+                    </p>
+                    <p class="about-text reveal-up" style="--delay: 0.5s">
+                        Real-time communication via <em>Socket.io</em> keeps recruiters and candidates 
+                        connected. Every interaction is instant, every match is data-driven.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Footer -->
+        <footer id="contact" class="contact-section">
+            <div class="contact-content">
+                <div class="section-label reveal-up">
+                    <span class="label-number">04</span>
+                    <span class="label-line"></span>
+                    <span>GET IN TOUCH</span>
+                </div>
+                <h2 class="contact-title reveal-up" style="--delay: 0.1s">
+                    Ready to hire<br>
+                    <span class="contact-title-accent">smarter?</span>
+                </h2>
+                <a href="mailto:hello@smarthire.dev" class="contact-email magnetic reveal-up" data-strength="20" style="--delay: 0.2s">
+                    hello@smarthire.dev
+                </a>
+                <div class="contact-socials reveal-up" style="--delay: 0.3s">
+                    <a href="#" class="social-link magnetic" data-strength="15">GitHub</a>
+                    <a href="#" class="social-link magnetic" data-strength="15">LinkedIn</a>
+                    <a href="#" class="social-link magnetic" data-strength="15">Twitter</a>
+                    <a href="#" class="social-link magnetic" data-strength="15">Docs</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copy">© 2024 SmartHire Platform</span>
+                <span class="footer-made">Powered by intelligence</span>
+            </div>
+        </footer>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
